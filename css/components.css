@@ -1,0 +1,1184 @@
+/* ---------- CARD GRID ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  display: flex;
+  flex-direction: column;            /* lets the footer stick to the bottom */
+  background: #fff;
+  border: 1px solid #e0d9cf;
+  padding: 2rem;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;    /* tag left, "Pinned" right */
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  background: var(--paper);
+  color: #5a4a3d;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+}
+
+.tag--ongoing {
+  background: #f6e9e8;
+  color: var(--red);
+}
+
+.pinned {
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.card-foot {
+  margin-top: auto;                  /* pushes the footer down so all cards align */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e5e0d8;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.card-foot time {
+  color: #777;
+  text-transform: uppercase;
+}
+
+.card-foot a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-foot a::after {
+  content: " ↗";
+}
+
+.card-foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- PROGRESS BAR (for project cards) ---------- */
+.progress {
+  height: 4px;
+  background: #ece6dd;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--red);
+}
+
+/* ---------- MANDATE BOX (red) ---------- */
+.mandate {
+  background: var(--red);
+  color: #fff;
+  padding: 2rem;
+}
+
+.mandate .eyebrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mandate h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 1rem 0 1.5rem;
+}
+
+.mandate-list {
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.mandate-list li {
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- GOAL ---------- */
+.goal-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.goal h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.goal p {
+  color: #666;
+}
+
+/* ---------- OFFICER CARD ---------- */
+.portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: 2 / 1;               /* keeps the box shape even when the width changes */
+  background: var(--bulletin);
+  border: 1.5px dashed #bdb5a8;
+  color: #888;
+}
+
+.portrait img {                      /* for when you add real photos */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                 /* crops the photo to fill the box, no stretching */
+}
+
+.portrait-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.portrait-note {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.officer-role {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.officer-name {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.officer-course {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.fine-print {
+  color: #777;
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}
+
+/* ---------- ADVISER BAND TEXT ---------- */
+.adviser h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.adviser p,
+.reach-out p {
+  color: #666;
+}
+
+.reach-out h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.reach-out p {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- PROJECT DASHBOARD ---------- */
+.projects-page main {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.projects-page .page-intro {
+  padding: 48px 0 25px;
+}
+
+.projects-page .page-intro h1 {
+  margin: 13px 0 10px;
+  color: #2b2521;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+
+.projects-page .page-intro-text {
+  max-width: 650px;
+  color: #716b65;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.projects-page .meta-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  color: #716b65;
+  font-size: 0.65rem;
+}
+
+.projects-page .stat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 29px;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ddd7cf;
+}
+
+.projects-page .stat li {
+  min-height: 72px;
+  padding: 13px 18px;
+  border-right: 1px solid #ddd7cf;
+}
+
+.projects-page .stat li:last-child {
+  border-right: 0;
+}
+
+.projects-page .stat-number {
+  display: block;
+  color: #2b2521;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.projects-page .stat li:nth-child(3) .stat-number {
+  color: var(--red);
+}
+
+.projects-page .stat-label {
+  display: block;
+  margin-top: 8px;
+  color: #716b65;
+  font-size: 0.62rem;
+}
+
+.projects-page .filters {
+  padding-bottom: 0;
+  border: 0;
+}
+
+.projects-page .filter-form--2 {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: 15px;
+}
+
+.projects-page .field label {
+  margin-bottom: 7px;
+  color: #332d28;
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.projects-page .field input,
+.projects-page .field select {
+  height: 34px;
+  padding: 7px 10px;
+  border-radius: 0;
+  font-size: 0.65rem;
+}
+
+.projects-page .results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 14px;
+  color: #716b65;
+  font-size: 0.63rem;
+}
+
+.projects-page .results-count {
+  color: #332d28;
+}
+
+.projects-page .sort-btn {
+  padding: 0;
+  color: #716b65;
+  font-size: 0.63rem;
+}
+
+.projects-page > main > .card-grid {
+  gap: 14px;
+}
+
+.projects-page > main > .card-grid .card {
+  min-height: 164px;
+  padding: 16px;
+  border: 1px solid #ddd7cf;
+  border-radius: 0;
+}
+
+.projects-page .card-top {
+  margin-bottom: 10px;
+}
+
+.projects-page .card-kind,
+.projects-page .card-dates,
+.projects-page .progress-row,
+.projects-page .project-foot {
+  color: #716b65;
+  font-size: 0.6rem;
+}
+
+.projects-page .card-kind {
+  text-transform: uppercase;
+}
+
+.projects-page .card-title {
+  margin-bottom: 9px;
+  font-size: 1rem;
+}
+
+.projects-page .card p {
+  margin-bottom: 10px;
+  color: #716b65;
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.projects-page .card-dates {
+  margin-bottom: 12px;
+}
+
+.projects-page .progress-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.projects-page .progress {
+  height: 3px;
+}
+
+.projects-page .card-foot {
+  margin-top: 12px;
+  padding-top: 9px;
+  font-size: 0.6rem;
+}
+
+.projects-page .card-foot a {
+  color: var(--red);
+}
+
+.projects-page > main > .section {
+  width: 100%;
+  margin: 36px 0 0;
+  padding: 0;
+}
+
+.projects-page .section-title {
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.projects-page .record {
+  padding: 25px 27px 28px;
+  background: #fff;
+  border: 1px solid #e1dbd3;
+}
+
+.projects-page .record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projects-page .record-top .eyebrow {
+  font-size: 0.58rem;
+}
+
+.projects-page .record-head {
+  display: grid;
+  grid-template-columns: 1.9fr 0.8fr;
+  gap: 42px;
+  margin-top: 22px;
+}
+
+.projects-page .record-title {
+  margin-bottom: 13px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.projects-page .record-text p,
+.projects-page .record-meta dd,
+.projects-page .progress-note,
+.projects-page .update p,
+.projects-page .doc-photo figcaption,
+.projects-page .legend dd {
+  color: #716b65;
+  font-size: 0.62rem;
+  line-height: 1.55;
+}
+
+.projects-page .record-text p + p {
+  margin-top: 13px;
+}
+
+.projects-page .record-meta {
+  padding: 13px 15px;
+  background: #f8f6f1;
+}
+
+.projects-page .record-meta div + div {
+  margin-top: 11px;
+}
+
+.projects-page .record-meta dt {
+  color: #716b65;
+  font-size: 0.52rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.projects-page .record-meta dd {
+  margin-top: 2px;
+  color: #332d28;
+}
+
+.projects-page .record-progress {
+  margin-top: 25px;
+}
+
+.projects-page .progress-row--lg {
+  color: #332d28;
+  font-size: 0.62rem;
+}
+
+.projects-page .progress-note {
+  margin-top: 8px;
+}
+
+.projects-page .record-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  margin-top: 17px;
+}
+
+.projects-page .subhead {
+  margin-bottom: 11px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.projects-page .timeline {
+  padding-left: 12px;
+  border-left: 1px solid #d5cec5;
+  list-style: none;
+}
+
+.projects-page .update {
+  padding: 0 0 15px 10px;
+}
+
+.projects-page .update time {
+  color: var(--red);
+  font-size: 0.52rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.projects-page .update h4 {
+  margin: 3px 0 3px;
+  font-size: 0.65rem;
+}
+
+.projects-page .portrait--photo {
+  aspect-ratio: 2.65 / 1;
+  border-color: #bdb5a8;
+}
+
+.projects-page .doc-photo {
+  margin-bottom: 13px;
+}
+
+.projects-page .doc-photo figcaption {
+  margin-top: 5px;
+  font-size: 0.52rem;
+}
+
+.projects-page .doc-link {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 9px;
+  border-top: 1px solid #e1dbd3;
+  color: var(--red);
+  font-size: 0.6rem;
+  text-decoration: none;
+}
+
+.projects-page .legend {
+  margin: 31px 0 44px;
+}
+
+.projects-page .legend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.projects-page .legend dt {
+  margin-bottom: 5px;
+  color: #332d28;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.projects-page .legend .fine-print {
+  margin-top: 18px;
+  font-size: 0.58rem;
+}
+
+@media (max-width: 760px) {
+  .projects-page .meta-line,
+  .projects-page .filter-form--2,
+  .projects-page .record-head,
+  .projects-page .record-body,
+  .projects-page .legend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-page .meta-line {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .projects-page .stat {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-page .stat li:nth-child(2) {
+    border-right: 0;
+  }
+
+  .projects-page .stat li:nth-child(-n + 2) {
+    border-bottom: 1px solid #ddd7cf;
+  }
+}
+
+/* ---------- RESPONSIVE COMPONENTS (320px–768px) ---------- */
+@media (max-width: 760px) {
+  .projects-page main,
+  .login-page {
+    width: calc(100% - 32px);
+  }
+
+  .card-grid,
+  .card-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .card-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+  }
+
+  .projects-page > main > .card-grid .card {
+    min-height: 0;
+  }
+
+  .projects-page .record {
+    padding: 20px 16px;
+  }
+
+  .projects-page .record-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .projects-page .doc-link {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .projects-page .legend {
+    margin-bottom: 32px;
+  }
+
+  .login-card {
+    width: 100%;
+  }
+}
+
+/* ---------- LOGIN PAGES ---------- */
+.login-page {
+  width: min(1120px, calc(100% - 8.5rem));
+  margin: 0 auto;
+}
+
+.login-breadcrumb {
+  padding-top: 44px;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.login-breadcrumb span {
+  margin: 0 5px;
+  color: #b7afa5;
+}
+
+.login-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.login-breadcrumb a:hover {
+  color: var(--red);
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 45px 0 23px;
+}
+
+.login-intro {
+  padding-top: 16px;
+}
+
+.login-intro h1 {
+  margin: 15px 0 17px;
+  color: #302923;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.login-intro-text {
+  max-width: 550px;
+  color: #716b65;
+  font-size: 0.77rem;
+  line-height: 1.65;
+}
+
+.login-message {
+  max-width: 570px;
+  margin-top: 27px;
+  padding: 18px 20px;
+  background: #eeeae3;
+}
+
+.login-message h2 {
+  margin-bottom: 7px;
+  color: #4a3d34;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.login-message p,
+.login-message li {
+  color: #716b65;
+  font-size: 0.64rem;
+  line-height: 1.6;
+}
+
+.login-message a,
+.login-switch a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-message a span,
+.login-switch a span,
+.login-submit span {
+  margin-left: 5px;
+}
+
+.login-message--brown {
+  max-width: 570px;
+  background: var(--brown);
+}
+
+.login-message--brown h2,
+.login-message--brown li {
+  color: #fff;
+}
+
+.login-message--brown ul {
+  padding-left: 16px;
+}
+
+.login-message--brown li + li {
+  margin-top: 7px;
+}
+
+.login-message--brown li::marker {
+  color: #c9ab92;
+}
+
+.login-card {
+  padding: 25px 20px 20px;
+  background: var(--paper);
+  border: 1px solid #ded8d0;
+}
+
+.login-card h2 {
+  color: #40362f;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.login-card-intro {
+  margin-top: 7px;
+  color: #716b65;
+  font-size: 0.62rem;
+}
+
+.login-form {
+  margin-top: 20px;
+}
+
+.login-form .field {
+  margin-bottom: 16px;
+}
+
+.login-form .field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #302923;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.login-form .field input {
+  width: 100%;
+  height: 38px;
+  padding: 9px 10px;
+  border: 1px solid #d8d2c9;
+  border-radius: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.64rem;
+  background: #fff;
+}
+
+.login-form .field input::placeholder {
+  color: #8d867e;
+}
+
+.login-form .field input:focus {
+  outline: 2px solid rgba(152, 44, 53, 0.25);
+  outline-offset: 1px;
+  border-color: var(--red);
+}
+
+.login-form .field small {
+  display: block;
+  margin-top: 7px;
+  color: #827a72;
+  font-size: 0.55rem;
+}
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 19px;
+  color: #827a72;
+  font-size: 0.56rem;
+}
+
+.login-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.login-options input {
+  width: 11px;
+  height: 11px;
+  accent-color: var(--red);
+}
+
+.login-options a,
+.login-switch a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-options--forgot-only {
+  justify-content: flex-end;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: var(--red-dark);
+}
+
+.login-note {
+  margin-top: 15px;
+  color: #827a72;
+  font-size: 0.55rem;
+  line-height: 1.55;
+}
+
+.login-switch {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e4ded6;
+}
+
+.login-switch > span {
+  display: block;
+  color: #827a72;
+  font-size: 0.58rem;
+}
+
+.login-switch a span {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+}
+
+.login-switch a {
+  margin-top: 4px;
+  font-size: 0.6rem;
+}
+
+.login-help {
+  margin: 0 0 43px;
+  padding-top: 18px;
+  border-top: 1px solid #ded8d0;
+  color: #827a72;
+  font-size: 0.58rem;
+}
+
+.login-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 18px;
+  padding: 11px 12px;
+  background: #f7e9e7;
+  color: var(--red);
+  font-size: 0.58rem;
+}
+
+.login-alert span {
+  color: #716b65;
+  font-size: 0.55rem;
+}
+
+.login-page + .site-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .login-page {
+    width: calc(100% - 48px);
+  }
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 28px;
+  }
+
+  .login-intro {
+    padding-top: 0;
+  }
+
+  .login-card {
+    max-width: 560px;
+  }
+}
+
+/* ---------- OFFICER: HEADER PIECES ---------- */
+.officer-badge {
+  background: #f6e9e8;
+  color: var(--red);
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+}
+
+.officer-link {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.officer-link:hover {
+  text-decoration: underline;
+}
+
+.signout-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.signout-btn:hover {
+  color: var(--red);
+}
+
+/* ---------- BREADCRUMB ---------- */
+.breadcrumb {
+  padding-top: 3rem;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.breadcrumb li + li::before {          /* adds the "/" between items, not before the first */
+  content: "/";
+  margin-right: 0.5rem;
+}
+
+/* ---------- NOTE BOXES ---------- */
+.access-note,
+.closing-note {
+  background: var(--bulletin);
+  padding: 1.75rem 2rem;
+}
+
+.access-note {
+  margin-bottom: 2rem;
+}
+
+.closing-note {
+  margin-top: 1rem;
+}
+
+.access-note h2 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 0.5rem;
+}
+
+.closing-note h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.access-note p,
+.closing-note p {
+  color: var(--muted);
+}
+
+/* ---------- TOOLBAR INPUTS ---------- */
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.toolbar select {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.toolbar input:focus-visible,
+.toolbar select:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+/* ---------- STATUS TABS ---------- */
+.tab {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.tab[aria-pressed="true"] {            /* styled by the accessibility attribute itself */
+  color: var(--red);
+  font-weight: 600;
+}
+
+.tab:hover {
+  color: var(--red);
+}
+
+/* ---------- ADMIN TABLE ---------- */
+.admin-table {
+  width: 100%;
+  min-width: 640px;                    /* below this, .table-wrap scrolls sideways */
+  border-collapse: collapse;           /* merges borders so lines don't double up */
+}
+
+.admin-table th {
+  text-align: left;
+  background: var(--bulletin);
+  color: var(--brown);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1.25rem 1.5rem;
+}
+
+.admin-table td {
+  padding: 1.5rem;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+  width: 200px;
+}
+
+.admin-table th:nth-child(3),
+.admin-table td:nth-child(3) {
+  width: 200px;
+}
+
+.admin-table tbody tr:hover {
+  background: #fcfaf7;
+}
+
+.row-title {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.row-title:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.row-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- STATUS BADGES ---------- */
+.status {
+  display: inline-block;
+  min-width: 8.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status--draft {
+  background: #f6e9e8;
+  color: var(--red);
+}
+
+.status--published {
+  background: var(--bulletin);
+  color: var(--brown);
+}
+
+/* ---------- OUTLINE BUTTON ---------- */
+.btn-outline {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--red);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.9rem 1.4rem;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: var(--bulletin);
+}

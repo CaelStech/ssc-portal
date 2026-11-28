@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body class="projects-page">
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+        <span>Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html" class="active">Projects</a></li>
+                <li><a href="suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- 1. Page Intro -->
+        <section class="page-intro">
+            <p class="eyebrow">Transparency &amp; Accountability</p>
+            <h1>Follow the work. See the progress.</h1>
+            <p class="page-intro-text">
+                A public record of SSC initiatives—from the first proposal to the final report.
+                Explore each project, its current status, and the work behind it.
+            </p>
+        </section>
+
+        <!-- 2. Meta Line -->
+        <div class="meta-line">
+            <p>First semester · A.Y. 2026–2027</p>
+            <p>Last updated: <time datetime="2026-11-06">November 6, 2026</time></p>
+        </div>
+
+        <!-- 3. Status counters (4 boxes) -->
+        <ul class="stat">
+            <li>
+                <span class="stat-number">01</span>
+                <span class="stat-label">Proposal</span>
+            </li>
+            <li>
+                <span class="stat-number">01</span>
+                <span class="stat-label">Subject to Approve</span>
+            </li>
+            <li>
+                <span class="stat-number">01</span>
+                <span class="stat-label">Ongoing</span>
+            </li>
+            <li>
+                <span class="stat-number">01</span>
+                <span class="stat-label">Done</span>
+            </li>
+        </ul>
+
+        <!-- 4. Filters (just two fields!) -->
+        <section class="filters filters--projects">
+            <form class="filter-form filter-form--2" role="search">
+                <div class="field">
+                    <div class="input-wrap">
+                        <input type="search" id="project-search" name="search"
+                            placeholder="Search by title or committee">
+                        <button type="button" class="search-btn" aria-label="Search"></button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="status">Filter by status</label>
+                    <select id="status" name="status">
+                        <option value="all">All Statuses (4)</option>
+                        <option value="proposal">Proposal</option>
+                        <option value="subject-to-approve">Subject to Approve</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- 5. Results bar -->
+        <div class="results-bar">
+            <p class="results-count"><strong>4 projects</strong></p>
+            <button type="button" class="sort-btn">Most recently updated ↓</button>
+        </div>
+
+        <!-- 6. Project cards (2 columns) -->
+        <section class="card-grid card-grid--2" aria-label="Project list">
+
+            <article class="card" data-status="ongoing">
+                <div class="card-top">
+                    <span class="tag tag--ongoing">Ongoing</span>
+                    <span class="card-kind">SSC Initiative</span>
+                </div>
+                <h2 class="card-title">Campus Care Stations</h2>
+                <p>Make everyday essentials and basic first-aid supplies available at three student-accessible campus
+                    locations.</p>
+                <p class="card-dates">Oct 19–Nov 27, 2026</p>
+                <div class="progress-row">
+                    <span>Project completion</span>
+                    <strong>65%</strong>
+                </div>
+                <div class="progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 65%;"></div>
+                </div>
+                <footer class="card-foot">
+                    <span>Student Welfare</span>
+                    <a href="#project-ssc-2026-004">View details</a>
+                </footer>
+            </article>
+
+            <article class="card" id="project-study-commons" data-status="subject-to-approve">
+                <div class="card-top">
+                    <span class="tag">Subject to Approve</span>
+                    <span class="card-kind">SSC Initiative</span>
+                </div>
+                <h2 class="card-title">Study Commons Extension</h2>
+                <p>Open additional quiet study spaces and charging points during examination periods.</p>
+                <p class="card-dates">Proposed: Nov 16–Dec 11, 2026</p>
+                <div class="progress-row">
+                    <span>Project completion</span>
+                    <strong>20%</strong>
+                </div>
+                <div class="progress" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 20%;"></div>
+                </div>
+                <footer class="card-foot">
+                    <span>Academic Affairs</span>
+                    <a href="#project-study-commons">View details</a>
+                </footer>
+            </article>
+
+            <article class="card" id="project-peer-support" data-status="proposal">
+                <div class="card-top">
+                    <span class="tag">Proposal</span>
+                    <span class="card-kind">SSC Initiative</span>
+                </div>
+                <h2 class="card-title">Student Peer Support Network</h2>
+                <p>Train student volunteers to guide peers toward appropriate academic and wellbeing services.</p>
+                <p class="card-dates">Target: Jan–Mar 2027</p>
+                <div class="progress-row">
+                    <span>Project completion</span>
+                    <strong>0%</strong>
+                </div>
+                <div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <footer class="card-foot">
+                    <span>Student Welfare</span>
+                    <a href="#project-peer-support">View details</a>
+                </footer>
+            </article>
+
+            <article class="card" id="project-welcome-week" data-status="done">
+                <div class="card-top">
+                    <span class="tag">Done</span>
+                    <span class="card-kind">SSC Initiative</span>
+                </div>
+                <h2 class="card-title">Welcome Week 2026</h2>
+                <p>Connect first-year students with campus services, student organizations, and their college community.
+                </p>
+                <p class="card-dates">Aug 17–21, 2026</p>
+                <div class="progress-row">
+                    <span>Project completion</span>
+                    <strong>100%</strong>
+                </div>
+                <div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 100%;"></div>
+                </div>
+                <footer class="card-foot">
+                    <span>Student Engagement</span>
+                    <a href="#project-welcome-week">View details</a>
+                </footer>
+            </article>
+
+        </section>
+
+        <!-- 7. Project record (detail view) -->
+        <section class="section" id="project-ssc-2026-004">
+            <h2 class="section-title">Inside the initiative</h2>
+
+            <article class="record">
+
+                <div class="record-top">
+                    <p class="eyebrow eyebrow--red">Project record · SSC-2026-004</p>
+                    <span class="tag tag--ongoing">Ongoing</span>
+                </div>
+
+                <div class="record-head">
+                    <div class="record-text">
+                        <h3 class="record-title">Campus Care Stations</h3>
+                        <p>No student should miss a class because they lack a basic essential. This initiative
+                            establishes three care stations with hygiene kits, menstrual care supplies, and basic
+                            first-aid materials.</p>
+                        <p>Stations will be located at the Main Building, Library Annex, and Student Center. Supplies
+                            are free to students and replenished weekly in coordination with the College Clinic.</p>
+                    </div>
+
+                    <dl class="record-meta">
+                        <div>
+                            <dt>Lead committee</dt>
+                            <dd>Student Welfare</dd>
+                        </div>
+                        <div>
+                            <dt>Project lead</dt>
+                            <dd>Isabel Reyes · Vice President</dd>
+                        </div>
+                        <div>
+                            <dt>Implementation</dt>
+                            <dd>October 19–November 27, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Next milestone</dt>
+                            <dd>Install remaining station · Nov 13</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Overall progress -->
+                <div class="record-progress">
+                    <div class="progress-row progress-row--lg">
+                        <span>Implementation progress</span>
+                        <strong>65%</strong>
+                    </div>
+                    <div class="progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: 65%;"></div>
+                    </div>
+                    <p class="progress-note">Two of three stations installed. Final installation and volunteer
+                        orientation are in progress.</p>
+                </div>
+
+                <!-- Updates + documentation (2 columns) -->
+                <div class="record-body">
+
+                    <div class="updates">
+                        <h3 class="subhead">Progress updates</h3>
+                        <ol class="timeline">
+                            <li class="update">
+                                <time datetime="2026-11-06">Nov 06, 2026</time>
+                                <h4>Two stations ready for students</h4>
+                                <p>Main Building and Library Annex stations installed. Initial inventory checked with
+                                    the College Clinic.</p>
+                            </li>
+                            <li class="update">
+                                <time datetime="2026-10-30">Oct 30, 2026</time>
+                                <h4>Supplies and locations confirmed</h4>
+                                <p>Essential items received. Three locations cleared by Student Affairs and campus
+                                    facilities.</p>
+                            </li>
+                            <li class="update">
+                                <time datetime="2026-10-19">Oct 19, 2026</time>
+                                <h4>Implementation begins</h4>
+                                <p>Project approved for implementation. Student Welfare assigned as the lead committee.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="docs">
+                        <h3 class="subhead">Documentation</h3>
+
+                        <figure class="doc-photo">
+                            <div class="portrait portrait--photo">
+                                <p class="portrait-label">Station installation</p>
+                                <p class="portrait-note">Official photo to be uploaded</p>
+                            </div>
+                            <figcaption>Main Building care station · November 6, 2026</figcaption>
+                        </figure>
+
+                        <figure class="doc-photo">
+                            <div class="portrait portrait--photo">
+                                <p class="portrait-label">Supply turnover</p>
+                                <p class="portrait-note">Official photo to be uploaded</p>
+                            </div>
+                            <figcaption>Inventory and turnover · October 30, 2026</figcaption>
+                        </figure>
+
+                        <a class="doc-link" href="#project-documentation">
+                            <span>Project brief · PDF, 240 KB</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+        </section>
+
+        <!-- 8. Status legend -->
+        <section class="legend">
+            <h2 class="section-title">What each status means</h2>
+            <dl class="legend-grid">
+                <div>
+                    <dt>Proposal</dt>
+                    <dd>An idea being developed by the council.</dd>
+                </div>
+                <div>
+                    <dt>Subject to Approve</dt>
+                    <dd>Submitted for review; approval is pending.</dd>
+                </div>
+                <div>
+                    <dt>Ongoing</dt>
+                    <dd>Approved and currently being implemented.</dd>
+                </div>
+                <div>
+                    <dt>Done</dt>
+                    <dd>Completed, with final documentation recorded.</dd>
+                </div>
+            </dl>
+            <p class="fine-print">Have a question about a project? Use the Suggestions Channel or email ssc@msu.edu.ph.
+                Records are maintained by the SSC Secretariat and reviewed every Friday.</p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand" href="../index.html">
+                    <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+                    <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+                </a>
+                <p>Your council. Your voice. Our shared progress. The official information and transparency portal of
+                    the SSC.</p>
+            </div>
+            <nav class="footer-links">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="about.html">About SSC</a></li>
+                    <li><a href="projects-dashboard.html">Project dashboard</a></li>
+                    <li><a href="suggestions.html">Suggestions channel</a></li>
+                </ul>
+            </nav>
+            <div class="footer-contact">
+                <h3>Reach the council</h3>
+                <p>ssc@msu.edu.ph<br>Student Center, Room 102<br>Monday–Friday · 9:00 AM–4:00 PM</p>
+                <a href="officer-login.html">Officer login</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Student Supreme Council · Mindanao State University</p>
+            <p><a href="../index.html">Privacy notice</a> / <a href="../index.html">Accessibility</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

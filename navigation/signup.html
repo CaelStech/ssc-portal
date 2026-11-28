@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account | SSC Portal</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+</head>
+
+<body>
+    <div class="topstrip">
+        <span>Mindanao State University <b>/</b> Student Supreme Council</span>
+        <span>Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html">Projects</a></li>
+                <li><a href="suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+
+    <main class="login-page">
+        <nav class="login-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">SSC Portal</a><span aria-hidden="true">/</span><span
+                aria-current="page">Create account</span>
+        </nav>
+        <div class="login-layout">
+            <div class="login-intro">
+                <p class="eyebrow">Join the conversation.</p>
+                <h1>Create your<br>student account.</h1>
+                <p class="login-intro-text">Use a personal email address to create an account for submitting suggestions
+                    to the Student Supreme Council.</p>
+                <aside class="login-message">
+                    <h2>Public information stays open.</h2>
+                    <p>You can read announcements, meet your officers, and track projects without an account.</p>
+                </aside>
+            </div>
+            <section class="login-card" aria-labelledby="signup-title">
+                <h2 id="signup-title">Student sign up</h2>
+                <p class="login-card-intro">Personal email addresses are accepted.</p>
+                <form class="login-form" data-auth-form="signup">
+                    <div class="field">
+                        <label for="full-name">Full name</label>
+                        <input id="full-name" name="full_name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="student-id">Student ID</label>
+                        <input id="student-id" name="student_id" type="text" autocomplete="off" required>
+                    </div>
+                    <div class="field">
+                        <label for="signup-email">Email address</label>
+                        <input id="signup-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" name="password" type="password" autocomplete="new-password"
+                            minlength="6" required>
+                    </div>
+                    <button class="login-submit" type="submit">Create account <span>→</span></button>
+                </form>
+                <p class="login-alert" data-auth-status role="status" hidden></p>
+                <div class="login-switch">
+                    <span>Already have an account?</span>
+                    <a href="login.html">Go to student login <span>→</span></a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

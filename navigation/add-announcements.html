@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Officer Workspace | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+    <script type="module" src="../js/add-announcement.js" defer></script>
+</head>
+
+<body class="officer-page add-announcement-page">
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+        <span>Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <div class="officer-actions">
+            <span class="officer-badge">Officer</span>
+            <a class="officer-link" href="../index.html">View public site <span aria-hidden="true">↗</span></a>
+            <button type="button" class="signout-btn" id="sign-out">Sign out</button>
+        </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="main-content">
+        <div class="container page-container">
+            <a href="officer-announcements.html" class="back-link">← Back to announcements</a>
+
+            <div class="page-header">
+                <h1>Add announcement</h1>
+                <p class="page-subtitle">Share a clear, verified update with the student community.</p>
+            </div>
+
+            <form class="composer-grid" id="announcement-form">
+                <!-- Left column: Announcement details --> 
+                <section class="card details-card" aria-labelledby="details-heading">
+                    <h2 id="details-heading" class="section-heading">Announcement details</h2>
+                    <p class="required-note">Required fields are marked <span class="req">*</span></p>
+
+                    <div class="form-group">
+                        <label for="title" class="field-label">Title <span class="req">*</span></label>
+                        <input id="title" name="title" type="text" class="form-control"
+                            placeholder="Enter an announcement title" required />
+                        <p class="field-hint">Use a specific, descriptive title.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category" class="field-label">Category <span class="req">*</span></label>
+                        <div class="select-wrap">
+                            <select id="category" name="category" class="form-control form-select" required>
+                                <option value="Council update" selected>Council update</option>
+                                <option value="Assembly">Assembly</option>
+                                <option value="Student life">Student life</option>
+                                <option value="Advisory">Advisory</option>
+                                <option value="Call for volunteers">Call for volunteers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="short-description" class="field-label">Short description <span
+                                class="req">*</span></label>
+                        <input id="short-description" name="short_description" type="text" class="form-control"
+                            placeholder="Brief summary shown on the announcement card" required />
+                        <p class="field-hint">Shown on announcement cards.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="field-label">Announcement message <span class="req">*</span></label>
+                        <textarea id="message" name="message" rows="6" class="form-control form-textarea"
+                            placeholder="Include the date, time, venue, and requirements." required></textarea>
+                        <p class="field-hint">Include the date, time, venue, and any requirements.</p>
+                    </div>
+
+                    <div class="author-box">
+                        <div class="author-title">Published by SSC Secretariat</div>
+                        <div class="author-note">Your officer account is recorded with this announcement.</div>
+                    </div>
+                </section>
+
+                <!-- Right sidebar -->
+                <aside class="sidebar-stack" aria-label="Publication settings and guidelines">
+                    <div class="card publish-card">
+                        <h2 class="sidebar-heading">Publication</h2>
+                        <div class="status-tag">DRAFT · NOT YET PUBLIC</div>
+                        <p class="publish-desc">
+                            Publish now to make this announcement visible to all students. The publish date is added
+                            automatically.
+                        </p>
+
+                        <div class="audience-row">
+                            <span class="audience-label">Audience:</span>
+                            <span class="audience-value">All students</span>
+                        </div>
+
+                        <div class="button-stack">
+                            <button type="submit" class="btn btn-primary" data-action="published">Publish announcement</button>
+                            <button type="submit" class="btn btn-secondary" data-action="draft">Save as draft</button>
+                        </div>
+
+                        <div class="cancel-wrap">
+                            <a href="officer-announcements.html" class="cancel-link">Cancel</a>
+                        </div>
+
+                        <p class="draft-note">Drafts are visible only to authorized SSC officers.</p>
+                        <p class="field-hint" id="announcement-status" role="status" hidden></p>
+                    </div>
+
+                    <div class="card checklist-card">
+                        <h2 class="sidebar-heading">Before you publish</h2>
+                        <ul class="checklist">
+                            <li>Confirm dates, times, and venue.</li>
+                            <li>Check spelling and clarity.</li>
+                            <li>Do not include private student data.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Where it appears</h2>
+                        <p class="info-text">
+                            Published notices appear on the public Announcements page.
+                        </p>
+                    </div>
+                </aside>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer site-footer--slim">
+        <p><strong>SSC Portal · Officer workspace</strong></p>
+        <p>© 2026 Student Supreme Council · Mindanao State University</p>
+    </footer>
+</body>
+
+</html>

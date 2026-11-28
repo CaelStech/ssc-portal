@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC Portal | Mindanao State University</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script type="module" src="js/js-interact.js" defer></script>
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+    <div class="topstrip">
+        <span>Mindanao State University <b>/</b> Student Supreme Council</span>
+        <span>Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img class="brand-mark" src="assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="navigation/announcements.html">Announcements</a></li>
+                <li><a href="navigation/about.html">About SSC</a></li>
+                <li><a href="navigation/projects-dashboard.html">Projects</a></li>
+                <li><a href="navigation/suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="navigation/login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="navigation/login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+
+    <div class="mobile-crumb">
+        <span>SSC Portal / Home</span>
+        <span>2026–27</span>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-main">
+                <p class="eyebrow">Student Supreme Council <b>/</b> 2026-2027</p>
+                <h1>Your voice.<br>Our responsibility.</h1>
+                <p>Stay informed. Follow the work of your student council. Help shape a better Mindanao State
+                    University.</p>
+                <a class="btn btn-light" href="navigation/projects-dashboard.html">Explore our projects
+                    <span>-></span></a>
+                <a class="link-arrow" href="navigation/about.html">Meet your council <span>-></span></a>
+            </div>
+            <aside class="hero-bulletin">
+                <div class="bulletin-heading">
+                    <p class="eyebrow">Council bulletin</p>
+                    <span>No. 04</span>
+                </div>
+                <h2>A more open council starts here.</h2>
+                <p>Our first-semester project tracker is now live. See what is proposed, what is in progress, and what
+                    we have delivered.</p>
+                <blockquote>"Accountability is not an update at the end. It is how we work every day."</blockquote>
+                <cite>Mara Santos - SSC President</cite>
+            </aside>
+        </section>
+
+        <section class="section announcements">
+            <div class="section-head">
+                <h2>The latest from SSC</h2>
+                <a href="navigation/announcements.html">All announcements <span>-></span></a>
+            </div>
+            <div class="card-grid" id="latest-announcements">
+
+            </div>
+        </section>
+
+        <section class="section calendar-section">
+            <div class="calendar">
+                <h2>Mark your calendar</h2>
+                <ul class="event-list">
+                    <li class="event">
+                        <div class="event-date"><strong>12</strong><span>Nov</span></div>
+                        <div>
+                            <h3>First semester general assembly</h3>
+                            <p>1:00-4:00 PM - College Auditorium</p>
+                        </div>
+                        <span class="event-arrow">-></span>
+                    </li>
+                    <li class="event">
+                        <div class="event-date"><strong>18</strong><span>Nov</span></div>
+                        <div>
+                            <h3>Campus Green Day</h3>
+                            <p>7:30-11:00 AM - Main Quadrangle</p>
+                        </div>
+                        <span class="event-arrow">-></span>
+                    </li>
+                    <li class="event">
+                        <div class="event-date"><strong>25</strong><span>Nov</span></div>
+                        <div>
+                            <h3>Student leaders' consultation</h3>
+                            <p>2:00-4:00 PM - Student Center</p>
+                        </div>
+                        <span class="event-arrow">-></span>
+                    </li>
+                </ul>
+            </div>
+            <aside class="suggest-box">
+                <p class="eyebrow">A council that listens</p>
+                <h2>What can we do better?</h2>
+                <p>Share an idea, raise a campus concern, or suggest a student initiative. Your perspective matters.</p>
+                <a class="btn btn-red" href="navigation/suggestions.html">Share a suggestion <span>-></span></a>
+                <small>Student login required to submit.</small>
+            </aside>
+        </section>
+
+        <section class="section projects">
+            <div class="section-head">
+                <h2>Promises into progress</h2>
+                <a href="navigation/projects-dashboard.html">Project dashboard <span>-></span></a>
+            </div>
+            <div class="card-grid card-grid--2">
+                <article class="card project-card">
+                    <div class="card-label"><span class="tag tag--ongoing">Ongoing</span><span>SSC initiative</span>
+                    </div>
+                    <h3>Campus Care Stations</h3>
+                    <p>Free essentials and first-aid supplies in accessible spaces across campus.</p>
+                    <time datetime="2026-10-19">Oct 19-Nov 27, 2026</time>
+                    <div class="progress-label"><span>Project completion</span><strong>65%</strong></div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 65%;"></div>
+                    </div>
+                    <div class="project-foot"><span>Student Welfare</span><a
+                            href="navigation/projects-dashboard.html">View details <span>-></span></a></div>
+                </article>
+                <article class="card project-card">
+                    <div class="card-label"><span class="tag tag--done">Done</span><span>SSC initiative</span></div>
+                    <h3>Welcome Week 2026</h3>
+                    <p>A student-led welcome program connecting new students with the college community.</p>
+                    <time datetime="2026-08-17">Aug 17-21, 2026</time>
+                    <div class="progress-label"><span>Project completion</span><strong>100%</strong></div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 100%;"></div>
+                    </div>
+                    <div class="project-foot"><span>Student Engagement</span><a
+                            href="navigation/projects-dashboard.html">View details <span>-></span></a></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section closing-line">
+            <strong>Student-led. Service-driven. Open to everyone.</strong>
+            <span>Project records updated every Friday.</span>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand brand-footer" href="index.html">
+                    <img class="brand-mark" src="assets/MSU.png" alt="Mindanao State University logo"><span><strong>SSC
+                            Portal</strong><small>Mindanao State University</small></span></a>
+                <p>Your council. Your voice. Our shared progress. The official information and transparency portal of
+                    the SSC.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <strong>Explore</strong>
+                <a href="navigation/announcements.html">Announcements</a>
+                <a href="navigation/about.html">About SSC</a>
+                <a href="navigation/projects-dashboard.html">Project dashboard</a>
+                <a href="navigation/suggestions.html">Suggestions channel</a>
+            </nav>
+            <div class="footer-contact">
+                <strong>Reach the council</strong>
+                <p>ssc@msu.edu.ph<br>Student Center, Room 102<br>Monday-Friday - 9:00 AM-4:00 PM</p>
+                <a href="navigation/officer-login.html">Officer login -></a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Student Supreme Council - Mindanao State University</span><span>Privacy
+                notice&nbsp; / &nbsp;Accessibility</span></div>
+    </footer>
+</body>
+
+</html>

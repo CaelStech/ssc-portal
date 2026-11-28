@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions | SSC Portal</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+    <div class="topstrip"><span>Mindanao State University <b>/</b> Student Supreme Council</span><span>Academic Year
+            2026-2027</span></div>
+    <header class="site-header">
+        <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/MSU.png"
+                alt="Mindanao State University logo"><span><strong>SSC Portal</strong><small>Mindanao
+                    State University</small></span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html">Projects</a></li>
+                <li><a href="suggestions.html" class="active">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+    <main>
+        <section class="page-intro">
+            <p class="eyebrow">A council that listens</p>
+            <h1>What can we do better?</h1>
+            <p class="page-intro-text">Share an idea, raise a campus concern, or suggest a student initiative. Your
+                perspective matters.</p>
+        </section>
+        <section class="section card">
+            <h2>Share a suggestion</h2>
+            <form class="suggestion-form" action="#" method="post">
+                <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required>
+                </div>
+                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required>
+                </div>
+                <div class="field"><label for="message">Your suggestion</label><textarea id="message" name="message"
+                        rows="6" required></textarea></div>
+                <button class="btn btn-red" type="submit">Submit suggestion</button>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-bottom"><span>© 2026 Student Supreme Council · Mindanao State University</span><span><a
+                    href="../index.html">Back to home</a></span></div>
+    </footer>
+</body>
+
+</html>

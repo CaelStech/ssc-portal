@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Officer Workspace | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+</head>
+
+<body class="officer-page">
+
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <div class="officer-actions">
+            <span class="officer-badge">Officer</span>
+            <a class="officer-link" href="../index.html">View public site <span aria-hidden="true">↗</span></a>
+            <button type="button" class="signout-btn" id="sign-out">Sign out</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. Breadcrumb + page head -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li>Officer workspace</li>
+                <li aria-current="page">Announcements</li>
+            </ol>
+        </nav>
+
+        <section class="page-head">
+            <div>
+                <h1>Announcements</h1>
+                <p>Create official notices for the student community.</p>
+            </div>
+            <a class="btn btn-red" href="add-announcements.html">+ Add announcement</a>
+        </section>
+
+        <!-- 2. Access note -->
+        <aside class="access-note">
+            <h2>Officer access only</h2>
+            <p>Authorized SSC officers can add and publish announcements. Students can read published notices; drafts remain private.</p>
+        </aside>
+
+        <!-- 3. Search + category -->
+        <section class="toolbar" aria-label="Search and filter">
+            <div class="field field--grow">
+                <label class="sr-only" for="admin-search">Search announcements</label>
+                <input type="search" id="admin-search" placeholder="Search announcements">
+            </div>
+            <div class="field">
+                <label class="sr-only" for="admin-category">Category</label>
+                <select id="admin-category">
+                    <option value="all">All categories</option>
+                    <option value="Assembly">Assembly</option>
+                    <option value="Student life">Student life</option>
+                    <option value="Advisory">Advisory</option>
+                    <option value="Call for volunteers">Call for volunteers</option>
+                    <option value="Council update">Council update</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 4. Status tabs -->
+        <div class="tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="tab is-active" data-status="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="tab" data-status="published" aria-pressed="false">Published (6)</button>
+            <button type="button" class="tab" data-status="draft" aria-pressed="false">Drafts (1)</button>
+        </div>
+
+        <!-- 5. Table -->
+        <div class="table-wrap">
+            <table class="admin-table" aria-label="Announcements">
+                <thead>
+                    <tr>
+                        <th scope="col">Announcement</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Published</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-rows">
+
+                    <tr>
+                        <td>
+                            <a class="row-title" href="#">Student leaders’ consultation: join the conversation</a>
+                            <p class="row-meta">Council update</p>
+                            <p class="row-meta">Saved Nov 14, 2026 · SSC Secretariat</p>
+                        </td>
+                        <td><span class="status status--draft">Draft</span></td>
+                        <td class="muted">Not published</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a class="row-title" href="#">First general assembly: your seat at the table</a>
+                            <p class="row-meta">Assembly</p>
+                        </td>
+                        <td><span class="status status--published">Published</span></td>
+                        <td class="muted"><time datetime="2026-11-05">Nov 05, 2026</time></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a class="row-title" href="#">Student organization recognition is now open</a>
+                            <p class="row-meta">Student life</p>
+                        </td>
+                        <td><span class="status status--published">Published</span></td>
+                        <td class="muted"><time datetime="2026-11-03">Nov 03, 2026</time></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a class="row-title" href="#">Library hours extended for midterm week</a>
+                            <p class="row-meta">Advisory</p>
+                        </td>
+                        <td><span class="status status--published">Published</span></td>
+                        <td class="muted"><time datetime="2026-11-02">Nov 02, 2026</time></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 6. Table footer / pagination -->
+        <div class="table-foot">
+            <p>Showing 1–4 of 7 announcements</p>
+            <button type="button" class="btn-outline">Next page <span aria-hidden="true">→</span></button>
+        </div>
+
+        <!-- 7. Closing note -->
+        <aside class="closing-note">
+            <h2>Clear information. Shared accountability.</h2>
+            <p>Published announcements appear on the public Announcements page. Verify dates, venues, and details before publishing.</p>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <p><strong>SSC Portal · Officer workspace</strong></p>
+        <p>© 2026 Student Supreme Council · Mindanao State University</p>
+    </footer>
+
+</body>
+
+</html>

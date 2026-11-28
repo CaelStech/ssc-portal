@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="../js/js-interact.js" defer></script>
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+    <div class="topstrip">
+        <span> Mindanao State University / Student Supreme Council</span>
+        <span> Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html" class="active">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html">Projects</a></li>
+                <li><a href="suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+
+    <main>
+        <!-- 1. Page intro -->
+        <section class="page-intro">
+            <p class="eyebrow">The Council Noticeboard</p>
+            <h1>Stay informed. Stay involved.</h1>
+            <p class="page-intro-text">
+                Official SSC announcements, campus advisories, and opportunities
+                to take part in student life. Find the details you need, all in one place.
+            </p>
+        </section>
+
+        <!-- 2. Filters -->
+        <section class="filters">
+            <form class="filter-form" role="search">
+                <div class="field field--search">
+                    <label for="search">Search announcements</label>
+                    <div class="input-wrap">
+                        <input type="search" id="search" name="search" placeholder="Search by keyword">
+                        <button type="button" class="search-btn" aria-label="Search">
+                            <!-- put a magnifier icon (svg) here later -->
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="all">All categories</option>
+                        <option value="assembly">Assembly</option>
+                        <option value="student-life">Student life</option>
+                        <option value="advisory">Advisory</option>
+                        <option value="volunteers">Call for volunteers</option>
+                        <option value="council-update">Council update</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="year">Academic year</label>
+                    <select id="year" name="year">
+                        <option value="2026-2027" selected>2026–2027</option>
+                        <option value="2025-2026">2025–2026</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. Results bar -->
+        <div class="result-bar">
+            <p class="results-count"><strong>6 announcements</strong></p>
+            <button type="button" class="sort-btn">Newest first</button>
+        </div>
+
+        <!-- 4. Announcements list -->
+        <section id="announcements-container" class="card-grid card-grid--2" aria-label="Announcements list">
+            
+        </section>
+        <!-- 5. Pagination -->
+        <nav class="pagination" aria-label="Pagination">
+            <p class="pagination-info">Showing 1–6 of 6</p>
+            <ul class="pagination-list">
+                <li><button type="button" class="page-btn" disabled>Previous</button></li>
+                <li><button type="button" class="page-btn page-btn--current" aria-current="page">1</button></li>
+                <li><button type="button" class="page-btn" disabled>Next</button></li>
+            </ul>
+        </nav>
+
+        <!-- 6. Info note -->
+        <aside class="info-note">
+            <h2>Information you can rely on</h2>
+            <p>Announcements are published by the SSC Secretariat. For clarification or an accessible copy of a notice,
+                email ssc@msu.edu.ph or visit us at Student Center, Room 102.</p>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand" href="../index.html">
+                    <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+                    <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+                </a>
+                <p>Your council. Your voice. Our shared progress. The official information and transparency portal of
+                    the SSC.</p>
+            </div>
+            <nav class="footer-links">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="about.html">About SSC</a></li>
+                    <li><a href="projects-dashboard.html">Project dashboard</a></li>
+                    <li><a href="suggestions.html">Suggestions channel</a></li>
+                </ul>
+            </nav>
+            <div class="footer-contact">
+                <h3>Reach the council</h3>
+                <p>ssc@msu.edu.ph<br>Student Center, Room 102<br>Monday–Friday · 9:00 AM–4:00 PM</p>
+                <a href="officer-login.html">Officer login</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Student Supreme Council · Mindanao State University</p>
+            <p><a href="../index.html">Privacy notice</a> / <a href="../index.html">Accessibility</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

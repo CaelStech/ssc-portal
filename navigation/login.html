@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | SSC Portal</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+</head>
+
+<body>
+    <div class="topstrip"><span>Mindanao State University <b>/</b> Student Supreme Council</span><span>Academic Year
+            2026-2027</span></div>
+    <header class="site-header">
+        <a class="brand" href="../index.html"><img
+                class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo"><span><strong>SSC Portal</strong><small>Mindanao
+                    State University</small></span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html">Projects</a></li>
+                <li><a href="suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link active" href="login.html" aria-current="page">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+    <main class="login-page">
+        <nav class="login-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">SSC Portal</a><span aria-hidden="true">/</span><span aria-current="page">Student
+                access</span>
+        </nav>
+        <div class="login-layout">
+            <div class="login-intro">
+                <p class="eyebrow">Your campus. Your voice.</p>
+                <h1>Welcome back,<br>Isidrian.</h1>
+                <p class="login-intro-text">Sign in to share suggestions and help your student council understand what
+                    matters to you.</p>
+                <aside class="login-message">
+                    <h2>Information stays open.</h2>
+                    <p>You do not need an account to read announcements, meet your officers, or track SSC projects.
+                        Login is required only to submit a suggestion.</p>
+                    <a href="../index.html">Continue browsing the portal <span>→</span></a>
+                </aside>
+            </div>
+            <section class="login-card" aria-labelledby="student-login-title">
+                <h2 id="student-login-title">Student login</h2>
+                <p class="login-card-intro">Use your registered Mindanao State University student account.</p>
+                <form class="login-form" data-auth-form="login">
+                    <div class="field">
+                        <label for="student-email">Email address</label>
+                        <input id="student-email" name="email" type="text" autocomplete="username"
+                            placeholder="you@example.com" required>
+                        <small>Use the personal email address connected to your account.</small>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password"
+                            placeholder="Enter your password" required>
+                    </div>
+                    <div class="login-options">
+                        <label><input type="checkbox" name="remember"> Remember me</label>
+                        <a href="#forgot-password">Forgot password?</a>
+                    </div>
+                    <button class="login-submit" type="submit">Log in as a student <span>→</span></button>
+                </form>
+                <p class="login-alert" data-auth-status role="status" hidden></p>
+                <p class="login-note">Your account helps us verify student submissions. We never publish your identity
+                    with your feedback.</p>
+                <div class="login-switch">
+                    <span>New to the portal?</span>
+                    <a href="signup.html">Create a student account <span>→</span></a>
+                    <span>An authorized SSC officer?</span>
+                    <a href="officer-login.html">Go to officer login <span>→</span></a>
+                </div>
+            </section>
+        </div>
+        <aside class="login-help">Having trouble signing in? Contact the College IT Helpdesk at helpdesk@msu.edu.ph or
+            visit the Registrar to verify your student account.</aside>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand brand-footer" href="../index.html"><img
+                        class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo"><span><strong>SSC
+                            Portal</strong><small>Mindanao State University</small></span></a>
+                <p>Your council. Your voice. Our shared progress.<br>The official information and transparency portal of
+                    the SSC.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <strong>Explore</strong>
+                <a href="announcements.html">Announcements</a>
+                <a href="about.html">About SSC</a>
+                <a href="projects-dashboard.html">Project dashboard</a>
+                <a href="suggestions.html">Suggestions channel</a>
+            </nav>
+            <div class="footer-contact">
+                <strong>Reach the council</strong>
+                <p>ssc@msu.edu.ph<br>Student Center, Room 102<br>Monday–Friday · 9:00 AM–4:00 PM</p>
+                <a href="officer-login.html">Officer login</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Student Supreme Council · Mindanao State University</span><span>Privacy
+                notice&nbsp; / &nbsp;Accessibility</span></div>
+    </footer>
+</body>
+
+</html>
