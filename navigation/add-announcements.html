@@ -70,18 +70,38 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="short-description" class="field-label">Short description <span
-                                class="req">*</span></label>
-                        <input id="short-description" name="short_description" type="text" class="form-control"
-                            placeholder="Brief summary shown on the announcement card" required />
-                        <p class="field-hint">Shown on announcement cards.</p>
+                        <label for="content" class="field-label">Content <span class="req">*</span></label>
+                        <textarea id="content" name="content" rows="6" class="form-control form-textarea"
+                            placeholder="Include the date, time, venue, and requirements." required></textarea>
+                        <p class="field-hint">Include the date, time, venue, and any requirements.</p>
                     </div>
 
                     <div class="form-group">
-                        <label for="message" class="field-label">Announcement message <span class="req">*</span></label>
-                        <textarea id="message" name="message" rows="6" class="form-control form-textarea"
-                            placeholder="Include the date, time, venue, and requirements." required></textarea>
-                        <p class="field-hint">Include the date, time, venue, and any requirements.</p>
+                        <label for="date" class="field-label">Date <span class="req">*</span></label>
+                        <input id="date" name="date" type="date" class="form-control" required />
+                        <p class="field-hint">Announcement date · YYYY-MM-DD</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formatted_date" class="field-label">Formatted date</label>
+                        <input id="formatted_date" name="formatted_date" type="text" class="form-control"
+                            placeholder="e.g. November 14, 2026" />
+                        <p class="field-hint">Display date shown on the announcement.</p>
+                    </div>
+
+                    <fieldset class="form-group pin-setting">
+                        <legend class="field-label">Pin announcement</legend>
+                        <div class="pin-options">
+                            <label class="pin-option">
+                                <input type="radio" name="is_pinned" value="true" />
+                                <span>Pinned</span>
+                            </label>
+                            <label class="pin-option">
+                                <input type="radio" name="is_pinned" value="false" checked />
+                                <span>Unpinned</span>
+                            </label>
+                        </div>
+                        <p class="field-hint">Pinned notices stay at the top of announcements.</p>
                     </div>
 
                     <div class="author-box">
@@ -96,8 +116,7 @@
                         <h2 class="sidebar-heading">Publication</h2>
                         <div class="status-tag">DRAFT · NOT YET PUBLIC</div>
                         <p class="publish-desc">
-                            Publish now to make this announcement visible to all students. The publish date is added
-                            automatically.
+                            Publish now to make this announcement visible to all students.
                         </p>
 
                         <div class="audience-row">

@@ -6,6 +6,8 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 const form = document.querySelector('#announcement-form');
 const status = document.querySelector('#announcement-status');
+const dateInput = document.querySelector('#date');
+const formattedDateInput = document.querySelector('#formatted_date');
 
 function showStatus(message, isError = false) {
   if (!status) return;
@@ -38,63 +40,112 @@ async function requireOfficer() {
   return session.user;
 }
 
-async function saveAnnouncement(statusValue, submitButton) {
+function formatAnnouncementDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return '';
+
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(year, month, day);
+
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+    return '';
+  }
+
+  return date.toLocaleDateString('en-PH', {
+    year: 'numeric',
+    month: 'long',
+    day: '2-digit'
+  });
+}
+
+function setDefaultAnnouncementDate() {
+  if (!dateInput || dateInput.value) return;
+
+  const today = new Date();
+  dateInput.value = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0')
+  ].join('-');
+  formattedDateInput.value = formatAnnouncementDate(dateInput.value);
+}
+
+async function saveAnnouncement(statusValue) {
   const officer = await requireOfficer();
   if (!officer) return;
 
   const title = document.querySelector('#title').value.trim();
   const category = document.querySelector('#category').value;
-  const shortDescription = document.querySelector('#short-description').value.trim();
-  const message = document.querySelector('#message').value.trim();
+  const content = document.querySelector('#content').value.trim();
+  const date = dateInput.value;
+  const formattedDate = formattedDateInput.value.trim() || formatAnnouncementDate(date);
+  const isPinned = form.querySelector('input[name="is_pinned"]:checked')?.value === 'true';
 
-  if (!title || !shortDescription || !message) {
+  if (!title || !category || !content || !date || !formattedDate) {
     showStatus('Please complete all required fields.', true);
     return;
   }
 
-  submitButton.disabled = true;
-
-  const today = new Date();
-  const date = today.toISOString().slice(0, 10);
-  const formattedDate = today.toLocaleDateString('en-PH', {
-    year: 'numeric',
-    month: 'long',
-    day: '2-digit'
+  const submitButtons = [...form.querySelectorAll('button[type="submit"]')];
+  submitButtons.forEach((button) => {
+    button.disabled = true;
   });
 
-  const { error } = await supabase
-    .from('announcements')
-    .insert({
-      title,
-      category,
-      content: `${shortDescription}\n\n${message}`,
-      date,
-      formatted_date: formattedDate,
-      is_pinned: false,
-      status: statusValue,
-      created_by: officer.id
+  try {
+    const { error } = await supabase
+      .from('announcements')
+      .insert({
+        title,
+        category,
+        content,
+        date,
+        formatted_date: formattedDate,
+        is_pinned: isPinned,
+        status: statusValue,
+        created_by: officer.id
+      });
+
+    if (error) {
+      showStatus(error.message, true);
+      return;
+    }
+
+    if (statusValue === 'draft') {
+      showStatus('Announcement saved as a draft.');
+    } else {
+      window.location.href = 'officer-announcements.html';
+    }
+  } catch (error) {
+    showStatus(`Unable to save announcement: ${error.message}`, true);
+  } finally {
+    submitButtons.forEach((button) => {
+      button.disabled = false;
     });
-
-  submitButton.disabled = false;
-
-  if (error) {
-    showStatus(error.message, true);
-    return;
-  }
-
-  if (statusValue === 'draft') {
-    showStatus('Announcement saved as a draft.');
-  } else {
-    window.location.href = 'officer-announcements.html';
   }
 }
 
 if (form) {
+  setDefaultAnnouncementDate();
+  dateInput.addEventListener('change', () => {
+    formattedDateInput.value = formatAnnouncementDate(dateInput.value);
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const submitButton = event.submitter;
-    const statusValue = submitButton?.dataset.action || 'published';
-    await saveAnnouncement(statusValue, submitButton);
+    const statusValue = submitButton?.dataset.action;
+    if (statusValue !== 'published' && statusValue !== 'draft') {
+      showStatus('Choose whether to publish or save this announcement as a draft.', true);
+      return;
+    }
+
+    try {
+      await saveAnnouncement(statusValue);
+    } catch (error) {
+      showStatus(`Unable to save announcement: ${error.message}`, true);
+    }
   });
 }

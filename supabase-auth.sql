@@ -54,6 +54,8 @@ alter table public.announcements
   check (status in ('draft', 'published')),
   add column if not exists created_by uuid references auth.users(id);
 
+alter table public.announcements enable row level security;
+
 drop policy if exists "Anyone can read announcements" on public.announcements;
 drop policy if exists "Public can read published announcements" on public.announcements;
 

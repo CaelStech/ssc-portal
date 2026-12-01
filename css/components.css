@@ -56,6 +56,10 @@
   margin-bottom: 1.5rem;
 }
 
+.announcement-content {
+  white-space: pre-line;
+}
+
 .card-foot {
   margin-top: auto;                  /* pushes the footer down so all cards align */
   display: flex;
