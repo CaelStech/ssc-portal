@@ -351,6 +351,12 @@ a {
   font-size: 8px;
 }
 
+.announcement-card .card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .card-foot a,
 .project-foot a {
   color: var(--red);
