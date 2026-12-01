@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/components.css">
     <script src="../js/script.js" defer></script>
     <script type="module" src="../js/auth.js" defer></script>
+    <script type="module" src="../js/officer-announcements.js" defer></script>
 </head>
 
 <body class="officer-page">
@@ -77,10 +78,12 @@
 
         <!-- 4. Status tabs -->
         <div class="tabs" role="group" aria-label="Filter by status">
-            <button type="button" class="tab is-active" data-status="all" aria-pressed="true">All (7)</button>
-            <button type="button" class="tab" data-status="published" aria-pressed="false">Published (6)</button>
-            <button type="button" class="tab" data-status="draft" aria-pressed="false">Drafts (1)</button>
+            <button type="button" class="tab is-active" data-status="all" aria-pressed="true">All (0)</button>
+            <button type="button" class="tab" data-status="published" aria-pressed="false">Published (0)</button>
+            <button type="button" class="tab" data-status="draft" aria-pressed="false">Drafts (0)</button>
         </div>
+
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite">Loading announcements…</p>
 
         <!-- 5. Table -->
         <div class="table-wrap">
@@ -90,55 +93,24 @@
                         <th scope="col">Announcement</th>
                         <th scope="col">Status</th>
                         <th scope="col">Published</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
-                <tbody id="admin-rows">
-
-                    <tr>
-                        <td>
-                            <a class="row-title" href="#">Student leaders’ consultation: join the conversation</a>
-                            <p class="row-meta">Council update</p>
-                            <p class="row-meta">Saved Nov 14, 2026 · SSC Secretariat</p>
-                        </td>
-                        <td><span class="status status--draft">Draft</span></td>
-                        <td class="muted">Not published</td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <a class="row-title" href="#">First general assembly: your seat at the table</a>
-                            <p class="row-meta">Assembly</p>
-                        </td>
-                        <td><span class="status status--published">Published</span></td>
-                        <td class="muted"><time datetime="2026-11-05">Nov 05, 2026</time></td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <a class="row-title" href="#">Student organization recognition is now open</a>
-                            <p class="row-meta">Student life</p>
-                        </td>
-                        <td><span class="status status--published">Published</span></td>
-                        <td class="muted"><time datetime="2026-11-03">Nov 03, 2026</time></td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <a class="row-title" href="#">Library hours extended for midterm week</a>
-                            <p class="row-meta">Advisory</p>
-                        </td>
-                        <td><span class="status status--published">Published</span></td>
-                        <td class="muted"><time datetime="2026-11-02">Nov 02, 2026</time></td>
-                    </tr>
-
-                </tbody>
+                <tbody id="admin-rows"></tbody>
             </table>
         </div>
 
         <!-- 6. Table footer / pagination -->
         <div class="table-foot">
-            <p>Showing 1–4 of 7 announcements</p>
-            <button type="button" class="btn-outline">Next page <span aria-hidden="true">→</span></button>
+            <p id="admin-pagination-info">Showing 0 announcements</p>
+            <div class="admin-pagination">
+                <button type="button" class="btn-outline" id="admin-previous" disabled>
+                    <span aria-hidden="true">←</span> Previous
+                </button>
+                <button type="button" class="btn-outline" id="admin-next" disabled>
+                    Next page <span aria-hidden="true">→</span>
+                </button>
+            </div>
         </div>
 
         <!-- 7. Closing note -->

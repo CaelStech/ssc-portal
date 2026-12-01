@@ -113,6 +113,20 @@ with check (
   )
 );
 
+drop policy if exists "Officers can delete announcements" on public.announcements;
+
+create policy "Officers can delete announcements"
+on public.announcements
+for delete
+to authenticated
+using (
+  exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid()
+      and profiles.role = 'officer'
+  )
+);
+
 -- Run this separately after creating a trusted officer in Authentication > Users.
 -- update public.profiles
 -- set role = 'officer'

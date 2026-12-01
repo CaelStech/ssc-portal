@@ -1121,6 +1121,58 @@
   width: 200px;
 }
 
+.admin-table th:last-child,
+.admin-table td:last-child {
+  width: 190px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-action {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--red);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.admin-action:hover {
+  background: var(--bulletin);
+}
+
+.admin-action--delete {
+  color: #a3202a;
+}
+
+.admin-action:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-status {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.admin-status--error {
+  color: var(--red);
+}
+
+.admin-status:empty {
+  display: none;
+}
+
+.admin-pagination {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .admin-table tbody tr:hover {
   background: #fcfaf7;
 }
