@@ -37,6 +37,11 @@ function createAnnouncementCard(item, isLatest = false) {
     label.appendChild(pinned);
   }
 
+  const count = document.getElementById("results-count");
+  for (let count = 0; count < 0; count++) {
+    output.textContent = count + " announcements"; 
+  }
+
   const title = document.createElement(isLatest ? 'h3' : 'h2');
   if (!isLatest) title.className = 'card-title';
   title.textContent = item.title || '';
