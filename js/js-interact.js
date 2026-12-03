@@ -37,11 +37,6 @@ function createAnnouncementCard(item, isLatest = false) {
     label.appendChild(pinned);
   }
 
-  const count = document.getElementById("results-count");
-  for (let count = 0; count < 0; count++) {
-    output.textContent = count + " announcements"; 
-  }
-
   const title = document.createElement(isLatest ? 'h3' : 'h2');
   if (!isLatest) title.className = 'card-title';
   title.textContent = item.title || '';
@@ -76,6 +71,7 @@ function showLoadError(container, message) {
 async function loadAnnouncements() {
   const container = document.getElementById('announcements-container');
   if (!container) return;
+  const countElement = document.getElementById('announcements-count');
 
   const { data, error } = await supabase
     .from('announcements')
@@ -86,18 +82,25 @@ async function loadAnnouncements() {
 
   if (error) {
     console.error('Error fetching announcements:', error);
+    if (countElement) countElement.textContent = 'Announcements unavailable';
     showLoadError(container, 'Announcements could not be loaded. Please try again later.');
     return;
   }
 
+  const announcements = data || [];
+  if (countElement) {
+    const count = announcements.length;
+    countElement.textContent = `${count} announcement${count === 1 ? '' : 's'}`;
+  }
+
   container.replaceChildren();
 
-  if (!data || data.length === 0) {
+  if (announcements.length === 0) {
     showLoadError(container, 'No announcements available yet.');
     return;
   }
 
-  data.forEach((item) => container.appendChild(createAnnouncementCard(item)));
+  announcements.forEach((item) => container.appendChild(createAnnouncementCard(item)));
 }
 
 async function loadLatestAnnouncements() {
