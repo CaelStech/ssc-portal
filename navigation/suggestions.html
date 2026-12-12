@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/components.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
         rel="stylesheet">
-    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/suggestions.js"></script>
 </head>
 
 <body>
@@ -54,6 +54,7 @@
                 </div>
                 <div class="field"><label for="message">Your suggestion</label><textarea id="message" name="message"
                         rows="6" required></textarea></div>
+                <p class="login-alert" data-suggestion-status role="status" hidden></p>
                 <button class="btn btn-red" type="submit">Submit suggestion</button>
             </form>
         </section>

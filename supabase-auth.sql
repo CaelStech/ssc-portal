@@ -17,14 +17,10 @@ for select
 to authenticated
 using (auth.uid() = id);
 
+-- Profiles cannot be edited from the browser. Roles are changed only by a trusted
+-- admin in the Supabase SQL Editor. This also removes the older, unsafe update
+-- policy from any project where it was applied.
 drop policy if exists "Users can update their own profile" on public.profiles;
-
-create policy "Users can update their own profile"
-on public.profiles
-for update
-to authenticated
-using (auth.uid() = id)
-with check (auth.uid() = id);
 
 create or replace function public.handle_new_user()
 returns trigger
