@@ -42,7 +42,7 @@ function createAnnouncementCard(item, isLatest = false) {
   title.textContent = item.title || '';
 
   const content = document.createElement('p');
-  content.className = 'announcement-content';
+  content.className = 'announcement-content'; 
   content.textContent = item.content || '';
 
   const footer = document.createElement('footer');
