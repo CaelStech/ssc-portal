@@ -694,6 +694,19 @@ a {
   resize: vertical;
 }
 
+.suggestion-form :disabled {
+  cursor: not-allowed;
+}
+
+.suggestion-form .field :disabled {
+  background: #f1eee9;
+  color: var(--muted);
+}
+
+.suggestion-form button:disabled {
+  opacity: 0.6;
+}
+
 .input-wrap {
   position: relative;
 }

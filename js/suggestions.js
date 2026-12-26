@@ -33,11 +33,13 @@ if (form && status) {
   const showLoginRequired = () => {
     status.hidden = false;
     status.classList.remove('login-alert--error');
-    status.textContent = 'Please log in with your student account to send a suggestion. ';
     const link = document.createElement('a');
     link.href = 'login.html';
     link.textContent = 'Log in';
-    status.append(link);
+    status.replaceChildren(
+      document.createTextNode('Please log in with your student account to send a suggestion. '),
+      link
+    );
     setFormEnabled(false);
   };
 

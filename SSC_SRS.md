@@ -5,7 +5,7 @@
 **Project Name:** SSC Portal  
 **Project Type:** Student Government Information and Transparency Website  
 **Target Completion:** December 30, 2026
-**Status:** Planning Phase
+**Status:** In Development
 
 ---
 
@@ -118,3 +118,10 @@ information and project documentation weekly.
 ## 8. Project Deadline
 
 December 30, 2026
+
+## 9. Recent Implementation Updates
+
+- The public Suggestions page uses the shared navigation script so the mobile menu opens and exposes the site links.
+- Suggestion form fields and submission are disabled by default. They become available only after a signed-in, non-anonymous student session is confirmed. Signed-out visitors see a login link in the form status message.
+- The public Announcements page supports case-insensitive search across titles, categories, and content; category and academic-year filters (August 1 through July 31); newest/oldest date sorting with pinned notices first; and six results per page with updated counts and pagination.
+- Officer workspace pages use a full-height layout so the slim footer stays at the bottom on short pages while longer pages remain scrollable.

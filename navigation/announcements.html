@@ -95,7 +95,7 @@
         <!-- 3. Results bar -->
         <div class="result-bar">
             <p class="results-count"><strong id="announcements-count" aria-live="polite">Loading announcements…</strong></p>
-            <button type="button" class="sort-btn">Newest first</button>
+            <button type="button" class="sort-btn" aria-label="Sort announcements by date">Newest first</button>
         </div>
 
         <!-- 4. Announcements list -->
@@ -104,11 +104,8 @@
         </section>
         <!-- 5. Pagination -->
         <nav class="pagination" aria-label="Pagination">
-            <p class="pagination-info">Showing 1–6 of 6</p>
-            <ul class="pagination-list">
-                <li><button type="button" class="page-btn" disabled>Previous</button></li>
-                <li><button type="button" class="page-btn page-btn--current" aria-current="page">1</button></li>
-                <li><button type="button" class="page-btn" disabled>Next</button></li>
+            <p class="pagination-info" aria-live="polite">Loading announcements…</p>
+            <ul class="pagination-list" aria-label="Announcement pages">
             </ul>
         </nav>
 
