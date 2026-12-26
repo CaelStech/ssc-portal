@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions | Officer Workspace | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+    <script type="module" src="../js/officer-suggestions.js" defer></script>
+</head>
+
+<body class="officer-page">
+
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <div class="officer-actions">
+            <span class="officer-badge">Officer</span>
+            <a class="officer-link" href="../index.html">View public site <span aria-hidden="true">↗</span></a>
+            <button type="button" class="signout-btn" id="sign-out">Sign out</button>
+        </div>
+    </header>
+
+    <nav class="officer-tabs" aria-label="Officer sections">
+        <a href="officer-announcements.html">Announcements</a>
+        <a href="add-announcements.html">Add announcement</a>
+        <a href="officer-suggestions.html" aria-current="page">Suggestions</a>
+    </nav>
+
+    <main>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li>Officer workspace</li>
+                <li aria-current="page">Suggestions</li>
+            </ol>
+        </nav>
+
+        <section class="page-head">
+            <div>
+                <h1>Suggestions</h1>
+                <p>Messages from students. Only officers can see this page.</p>
+            </div>
+        </section>
+
+        <section class="toolbar" aria-label="Search suggestions">
+            <div class="field field--grow">
+                <label class="sr-only" for="suggestion-search">Search suggestions</label>
+                <input type="search" id="suggestion-search" placeholder="Search name, email, or message">
+            </div>
+        </section>
+
+        <div class="tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="tab is-active" data-status="all" aria-pressed="true">All (0)</button>
+            <button type="button" class="tab" data-status="new" aria-pressed="false">New (0)</button>
+            <button type="button" class="tab" data-status="reviewed" aria-pressed="false">Reviewed (0)</button>
+        </div>
+
+        <p id="suggestion-status" class="admin-status" role="status" aria-live="polite">Loading suggestions…</p>
+
+        <div id="suggestion-list" class="suggestion-list"></div>
+
+        <div class="table-foot">
+            <p id="suggestion-pagination-info">Showing 0 suggestions</p>
+            <div class="admin-pagination">
+                <button type="button" class="btn-outline" id="suggestion-previous" disabled>
+                    <span aria-hidden="true">←</span> Previous
+                </button>
+                <button type="button" class="btn-outline" id="suggestion-next" disabled>
+                    Next page <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <p><strong>SSC Portal · Officer workspace</strong></p>
+        <p>© 2026 Student Supreme Council · Mindanao State University</p>
+    </footer>
+
+</body>
+
+</html>

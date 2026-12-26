@@ -1416,6 +1416,16 @@ a {
 }
 
 /* ---------- OFFICER: SLIM FOOTER ---------- */
+.officer-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.officer-page main {
+  flex: 1;
+}
+
 .site-footer--slim {
   padding: 2rem max(1.5rem, calc((100% - 1200px) / 2));
   margin-top: 3rem;

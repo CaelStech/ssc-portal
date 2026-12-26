@@ -33,6 +33,12 @@
         </div>
     </header>
 
+    <nav class="officer-tabs" aria-label="Officer sections">
+        <a href="officer-announcements.html">Announcements</a>
+        <a href="add-announcements.html" aria-current="page">Add announcement</a>
+        <a href="officer-suggestions.html">Suggestions</a>
+    </nav>
+
     <!-- Page content -->
     <main class="main-content">
         <div class="container page-container">
@@ -44,7 +50,7 @@
             </div>
 
             <form class="composer-grid" id="announcement-form">
-                <!-- Left column: Announcement details --> 
+                <!-- Left column: Announcement details -->
                 <section class="card details-card" aria-labelledby="details-heading">
                     <h2 id="details-heading" class="section-heading">Announcement details</h2>
                     <p class="required-note">Required fields are marked <span class="req">*</span></p>
@@ -102,58 +108,58 @@
                             </label>
                         </div>
                         <p class="field-hint">Pinned notices stay at the top of announcements.</p>
-                    </div>
+        </div>
 
-                    <div class="author-box">
-                        <div class="author-title">Published by SSC Secretariat</div>
-                        <div class="author-note">Your officer account is recorded with this announcement.</div>
-                    </div>
-                </section>
+        <div class="author-box">
+            <div class="author-title">Published by SSC Secretariat</div>
+            <div class="author-note">Your officer account is recorded with this announcement.</div>
+        </div>
+        </section>
 
-                <!-- Right sidebar -->
-                <aside class="sidebar-stack" aria-label="Publication settings and guidelines">
-                    <div class="card publish-card">
-                        <h2 class="sidebar-heading">Publication</h2>
-                        <div class="status-tag">DRAFT · NOT YET PUBLIC</div>
-                        <p class="publish-desc">
-                            Publish now to make this announcement visible to all students.
-                        </p>
+        <!-- Right sidebar -->
+        <aside class="sidebar-stack" aria-label="Publication settings and guidelines">
+            <div class="card publish-card">
+                <h2 class="sidebar-heading">Publication</h2>
+                <div class="status-tag">DRAFT · NOT YET PUBLIC</div>
+                <p class="publish-desc">
+                    Publish now to make this announcement visible to all students.
+                </p>
 
-                        <div class="audience-row">
-                            <span class="audience-label">Audience:</span>
-                            <span class="audience-value">All students</span>
-                        </div>
+                <div class="audience-row">
+                    <span class="audience-label">Audience:</span>
+                    <span class="audience-value">All students</span>
+                </div>
 
-                        <div class="button-stack">
-                            <button type="submit" class="btn btn-primary" data-action="published">Publish announcement</button>
-                            <button type="submit" class="btn btn-secondary" data-action="draft">Save as draft</button>
-                        </div>
+                <div class="button-stack">
+                    <button type="submit" class="btn btn-primary" data-action="published">Publish announcement</button>
+                    <button type="submit" class="btn btn-secondary" data-action="draft">Save as draft</button>
+                </div>
 
-                        <div class="cancel-wrap">
-                            <a href="officer-announcements.html" class="cancel-link">Cancel</a>
-                        </div>
+                <div class="cancel-wrap">
+                    <a href="officer-announcements.html" class="cancel-link">Cancel</a>
+                </div>
 
-                        <p class="draft-note">Drafts are visible only to authorized SSC officers.</p>
-                        <p class="field-hint" id="announcement-status" role="status" hidden></p>
-                    </div>
+                <p class="draft-note">Drafts are visible only to authorized SSC officers.</p>
+                <p class="field-hint" id="announcement-status" role="status" hidden></p>
+            </div>
 
-                    <div class="card checklist-card">
-                        <h2 class="sidebar-heading">Before you publish</h2>
-                        <ul class="checklist">
-                            <li>Confirm dates, times, and venue.</li>
-                            <li>Check spelling and clarity.</li>
-                            <li>Do not include private student data.</li>
-                        </ul>
-                    </div>
+            <div class="card checklist-card">
+                <h2 class="sidebar-heading">Before you publish</h2>
+                <ul class="checklist">
+                    <li>Confirm dates, times, and venue.</li>
+                    <li>Check spelling and clarity.</li>
+                    <li>Do not include private student data.</li>
+                </ul>
+            </div>
 
-                    <div class="card info-card">
-                        <h2 class="sidebar-heading">Where it appears</h2>
-                        <p class="info-text">
-                            Published notices appear on the public Announcements page.
-                        </p>
-                    </div>
-                </aside>
-            </form>
+            <div class="card info-card">
+                <h2 class="sidebar-heading">Where it appears</h2>
+                <p class="info-text">
+                    Published notices appear on the public Announcements page.
+                </p>
+            </div>
+        </aside>
+        </form>
         </div>
     </main>
 
