@@ -158,7 +158,7 @@ function createAnnouncementCard(item, isLatest = false) {
   time.textContent = item.formatted_date || formatAnnouncementDate(item.date);
 
   const link = document.createElement('a');
-  link.href = isLatest ? 'navigation/announcements.html' : `#announcement-${item.id}`;
+  link.href = isLatest ? 'navigation/announcements.html' : `view-announcement.html?id=${item.id}`;
   link.textContent = isLatest ? 'Read more →' : 'Read more';
 
   footer.append(time, link);

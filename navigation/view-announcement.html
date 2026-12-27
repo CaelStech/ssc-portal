@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcement | SSC Portal</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script type="module" src="../js/script.js" defer></script>
+    <script type="module" src="../js/nav-auth.js" defer></script>
+</head>
+
+<body>
+    <div class="topstrip">
+        <span>Mindanao State University <b>/</b> Student Supreme Council</span>
+        <span>Academic Year 2026-2027</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="announcements.html" class="active">Announcements</a></li>
+                <li><a href="about.html">About SSC</a></li>
+                <li><a href="projects-dashboard.html">Projects</a></li>
+                <li><a href="suggestions.html">Suggestions</a></li>
+                <li class="mobile-login"><a href="login.html">Student login</a></li>
+            </ul>
+        </nav>
+        <a class="login-link" href="login.html">Student login</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="main-nav">
+            <span>Menu</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" />
+            </svg>
+        </button>
+    </header>
+
+    <main>
+        <nav class="login-breadcrumb" aria-label="Breadcrumb">
+            <a href="announcements.html">Announcements</a><span aria-hidden="true">/</span><span
+                aria-current="page">Announcement</span>
+        </nav>
+
+        <section class="page-intro announcement-detail-page">
+            <a href="announcements.html" class="back-link">← Back to announcements</a>
+
+            <article class="card announcement-detail" id="announcement-detail">
+                <div class="card-top">
+                    <span class="tag" id="detail-category">Category</span>
+                    <span class="pinned" id="detail-pinned" hidden>Pinned</span>
+                </div>
+                <h1 class="card-title" id="detail-title">Announcement Title</h1>
+                <footer class="card-foot">
+                    <time id="detail-date" dateTime=""></time>
+                </footer>
+                <div class="announcement-content" id="detail-content">
+                    Announcement content goes here.
+                </div>
+            </article>
+        </section>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a class="brand" href="../index.html">
+                    <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+                    <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+                </a>
+                <p>Your council. Your voice. Our shared progress. The official information and transparency portal of
+                    the SSC.</p>
+            </div>
+            <nav class="footer-links">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="about.html">About SSC</a></li>
+                    <li><a href="projects-dashboard.html">Project dashboard</a></li>
+                    <li><a href="suggestions.html">Suggestions channel</a></li>
+                </ul>
+            </nav>
+            <div class="footer-contact">
+                <h3>Reach the council</h3>
+                <p>ssc@msu.edu.ph<br>Student Center, Room 102<br>Monday–Friday · 9:00 AM–4:00 PM</p>
+                <a href="officer-login.html">Officer login</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Student Supreme Council · Mindanao State University</p>
+            <p><a href="../index.html">Privacy notice</a> / <a href="../index.html">Accessibility</a></p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const supabaseUrl = 'https://pcehirsindrnvjgerdjr.supabase.co';
+        const supabaseKey = 'sb_publishable_8zZ8qS3uJaV_dvUKpKhbLw_8794ZY4z';
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        const detailContainer = document.getElementById('announcement-detail');
+        const detailTitle = document.getElementById('detail-title');
+        const detailCategory = document.getElementById('detail-category');
+        const detailPinned = document.getElementById('detail-pinned');
+        const detailDate = document.getElementById('detail-date');
+        const detailContent = document.getElementById('detail-content');
+
+        const params = new URLSearchParams(window.location.search);
+        const announcementId = params.get('id');
+
+        function formatAnnouncementDate(value) {
+            if (!value) return '';
+            const date = new Date(`${value}T00:00:00`);
+            if (Number.isNaN(date.getTime())) return '';
+            return date.toLocaleDateString('en-PH', {
+                year: 'numeric',
+                month: 'short',
+                day: '2-digit'
+            });
+        }
+
+        async function loadAnnouncement() {
+            if (!announcementId) {
+                detailContainer.replaceChildren();
+                const msg = document.createElement('p');
+                msg.textContent = 'Announcement not found.';
+                detailContainer.appendChild(msg);
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from('announcements')
+                .select('*')
+                .eq('id', announcementId)
+                .eq('status', 'published')
+                .maybeSingle();
+
+            if (error || !data) {
+                detailContainer.replaceChildren();
+                const msg = document.createElement('p');
+                msg.textContent = 'Announcement could not be loaded.';
+                detailContainer.appendChild(msg);
+                return;
+            }
+
+            document.title = `${data.title} | SSC Portal`;
+            detailTitle.textContent = data.title || '';
+            detailCategory.textContent = data.category || '';
+            detailCategory.className = 'tag';
+
+            if (data.is_pinned) {
+                detailPinned.hidden = false;
+            }
+
+            detailDate.dateTime = data.date || '';
+            detailDate.textContent = data.formatted_date || formatAnnouncementDate(data.date);
+
+            detailContent.textContent = data.content || '';
+        }
+
+        loadAnnouncement();
+    </script>
+</body>
+
+</html>
