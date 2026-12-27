@@ -50,7 +50,7 @@ if (form) {
     if (mode === 'signup') {
       const fullName = String(formData.get('full_name') || '').trim();
       const studentId = String(formData.get('student_id') || '').trim();
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpData, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -66,7 +66,12 @@ if (form) {
         return;
       }
 
-      showStatus('Account created. Check your email to confirm your account.');
+      if (signUpData.session) {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      showStatus('Account created. You can log in now.');
       form.reset();
       return;
     }
