@@ -1,0 +1,8 @@
+node_modules/
+.vscode/
+.env
+.env.*
+supabase.txt
+fixture records after a test run/
+.DS_Store
+Thumbs.db
