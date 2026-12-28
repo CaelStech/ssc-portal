@@ -1907,3 +1907,25 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---------- SUGGESTIONS & MOBILE RESPONSIVE POLISH ---------- */
+.suggestions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .suggestions-layout,
+  .composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .officer-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
