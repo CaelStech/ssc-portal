@@ -22,6 +22,7 @@ const updateStatusMsg = document.querySelector('#update-status-msg');
 const updatesList = document.querySelector('#updates-list');
 
 const addPhotoSlotBtn = document.querySelector('#add-photo-slot-btn');
+const photoFileInput = document.querySelector('#photo-file-input');
 const docsGrid = document.querySelector('#docs-grid');
 
 const pendingUpdates = [];
@@ -108,13 +109,23 @@ function renderPendingDocs() {
     const preview = document.createElement('div');
     preview.className = 'portrait portrait--photo';
     preview.style.marginBottom = '0.75rem';
-    const p1 = document.createElement('p');
-    p1.className = 'portrait-label';
-    p1.textContent = doc.label;
-    const p2 = document.createElement('p');
-    p2.className = 'portrait-note';
-    p2.textContent = 'Photo slot queued';
-    preview.append(p1, p2);
+    if (doc.previewUrl) {
+      const img = document.createElement('img');
+      img.src = doc.previewUrl;
+      img.alt = doc.caption || doc.label;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      preview.appendChild(img);
+    } else {
+      const p1 = document.createElement('p');
+      p1.className = 'portrait-label';
+      p1.textContent = doc.label;
+      const p2 = document.createElement('p');
+      p2.className = 'portrait-note';
+      p2.textContent = 'Photo slot queued';
+      preview.append(p1, p2);
+    }
 
     const cap = document.createElement('p');
     cap.className = 'field-hint';
@@ -126,6 +137,7 @@ function renderPendingDocs() {
     removeBtn.style.color = 'var(--red)';
     removeBtn.textContent = 'Remove slot';
     removeBtn.addEventListener('click', () => {
+      if (doc.previewUrl) URL.revokeObjectURL(doc.previewUrl);
       pendingDocs.splice(index, 1);
       renderPendingDocs();
     });
@@ -200,12 +212,23 @@ if (saveUpdateBtn) {
   });
 }
 
-if (addPhotoSlotBtn) {
+if (addPhotoSlotBtn && photoFileInput) {
   addPhotoSlotBtn.addEventListener('click', () => {
-    const label = prompt('Photo slot label (e.g. Station installation):');
-    if (!label || !label.trim()) return;
+    photoFileInput.value = '';
+    photoFileInput.click();
+  });
+
+  photoFileInput.addEventListener('change', () => {
+    const file = photoFileInput.files?.[0];
+    if (!file) return;
     const caption = prompt('Caption shown to students (optional):') || '';
-    pendingDocs.push({ kind: 'photo', label: label.trim(), caption: caption.trim() || null });
+    pendingDocs.push({
+      kind: 'photo',
+      label: file.name,
+      caption: caption.trim() || null,
+      file,
+      previewUrl: URL.createObjectURL(file)
+    });
     renderPendingDocs();
   });
 }
@@ -276,13 +299,31 @@ if (form) {
       }
 
       if (pendingDocs.length > 0) {
-        const { error: docsError } = await supabase.from('project_docs').insert(
-          pendingDocs.map((d) => ({
-            ...d,
+        const docsToInsert = [];
+        for (const doc of pendingDocs) {
+          let file_url = null;
+          if (doc.file) {
+            const ext = doc.file.name.split('.').pop() || 'jpg';
+            const path = `${created.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+            const { error: uploadError } = await supabase.storage
+              .from('project-media')
+              .upload(path, doc.file, { upsert: false });
+            if (uploadError) {
+              showStatus(`Project saved, but photo upload failed: ${uploadError.message}`, true);
+              return;
+            }
+            file_url = supabase.storage.from('project-media').getPublicUrl(path).data.publicUrl;
+          }
+          docsToInsert.push({
             project_id: created.id,
+            kind: doc.kind,
+            label: doc.label,
+            caption: doc.caption,
+            file_url,
             created_by: officer.id
-          }))
-        );
+          });
+        }
+        const { error: docsError } = await supabase.from('project_docs').insert(docsToInsert);
         if (docsError) {
           showStatus(`Project saved, but documentation slots failed: ${docsError.message}`, true);
           return;
