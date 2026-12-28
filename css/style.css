@@ -730,7 +730,7 @@ a {
 }
 
 /* ---------- RESULTS BAR ---------- */
-.result-bar {
+.results-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1012,6 +1012,17 @@ a {
   margin-top: 0.25rem;
 }
 
+.portrait-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--cream);
+}
+
 .officer-role {
   color: var(--red);
   font-size: 0.8rem;
@@ -1243,7 +1254,7 @@ a {
 
   .section-head,
   .closing-line,
-  .result-bar,
+  .results-bar,
   .pagination,
   .footer-bottom {
     align-items: flex-start;

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Officer Workspace | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+    <script type="module" src="../js/officer-projects.js" defer></script>
+</head>
+
+<body class="officer-page">
+
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <div class="officer-actions">
+            <span class="officer-badge">Officer</span>
+            <a class="officer-link" href="../index.html">View public site <span aria-hidden="true">↗</span></a>
+            <button type="button" class="signout-btn" id="sign-out">Sign out</button>
+        </div>
+    </header>
+
+    <nav class="officer-tabs" aria-label="Officer sections">
+        <a href="officer-announcements.html">Announcements</a>
+        <a href="add-announcements.html">Add announcement</a>
+        <a href="officer-projects.html" aria-current="page">Projects</a>
+        <a href="add-project.html">Add project</a>
+        <a href="officer-suggestions.html">Suggestions</a>
+    </nav>
+
+    <main>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li>Officer workspace</li>
+                <li aria-current="page">Projects</li>
+            </ol>
+        </nav>
+
+        <section class="page-head">
+            <div>
+                <h1>Projects</h1>
+                <p>Track SSC initiatives from proposal to completion.</p>
+            </div>
+            <a class="btn btn-red" href="add-project.html">+ Add project</a>
+        </section>
+
+        <aside class="access-note">
+            <h2>Officer access only</h2>
+            <p>Authorized SSC officers can add, update, and archive projects. The public dashboard reflects published
+                project records.</p>
+        </aside>
+
+        <section class="toolbar" aria-label="Search and filter">
+            <div class="field field--grow">
+                <label class="sr-only" for="project-search">Search projects</label>
+                <input type="search" id="project-search" placeholder="Search by title or committee">
+            </div>
+            <div class="field">
+                <label class="sr-only" for="project-category">Category</label>
+                <select id="project-category">
+                    <option value="all">All committees</option>
+                    <option value="Student Welfare">Student Welfare</option>
+                    <option value="Academic Affairs">Academic Affairs</option>
+                    <option value="Student Engagement">Student Engagement</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="tab is-active" data-status="all" aria-pressed="true">All (0)</button>
+            <button type="button" class="tab" data-status="proposal" aria-pressed="false">Proposal (0)</button>
+            <button type="button" class="tab" data-status="subject-to-approve" aria-pressed="false">Subject to Approve (0)</button>
+            <button type="button" class="tab" data-status="ongoing" aria-pressed="false">Ongoing (0)</button>
+            <button type="button" class="tab" data-status="done" aria-pressed="false">Done (0)</button>
+        </div>
+
+        <p id="project-status" class="admin-status" role="status" aria-live="polite">Loading projects…</p>
+
+        <div class="table-wrap">
+            <table class="admin-table" aria-label="Projects">
+                <thead>
+                    <tr>
+                        <th scope="col">Project</th>
+                        <th scope="col">Committee</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Progress</th>
+                        <th scope="col">Updated</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="project-rows"></tbody>
+            </table>
+        </div>
+
+        <div class="table-foot">
+            <p id="project-pagination-info">Showing 0 projects</p>
+            <div class="admin-pagination">
+                <button type="button" class="btn-outline" id="project-previous" disabled>
+                    <span aria-hidden="true">←</span> Previous
+                </button>
+                <button type="button" class="btn-outline" id="project-next" disabled>
+                    Next page <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </div>
+
+        <aside class="closing-note">
+            <h2>Clear information. Shared accountability.</h2>
+            <p>Project records are updated weekly by the SSC Secretariat. Progress percentages reflect implementation
+                milestones.</p>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <p><strong>SSC Portal · Officer workspace</strong></p>
+        <p>© 2026 Student Supreme Council · Mindanao State University</p>
+    </footer>
+
+</body>
+
+</html>

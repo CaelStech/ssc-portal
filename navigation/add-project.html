@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Project | Officer Workspace | SSC Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="../js/script.js" defer></script>
+    <script type="module" src="../js/auth.js" defer></script>
+    <script type="module" src="../js/add-project.js" defer></script>
+</head>
+
+<body class="officer-page add-announcement-page add-project-page">
+
+    <div class="topstrip">
+        <span>Mindanao State University / Student Supreme Council</span>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/MSU.png" alt="Mindanao State University logo">
+            <span><strong>SSC Portal</strong><small>Mindanao State University</small></span>
+        </a>
+        <div class="officer-actions">
+            <span class="officer-badge">Officer</span>
+            <a class="officer-link" href="../index.html">View public site <span aria-hidden="true">↗</span></a>
+            <button type="button" class="signout-btn" id="sign-out">Sign out</button>
+        </div>
+    </header>
+
+    <nav class="officer-tabs" aria-label="Officer sections">
+        <a href="officer-projects.html">Projects</a>
+        <a href="add-project.html" aria-current="page">Add project</a>
+        <a href="officer-announcements.html">Announcements</a>
+        <a href="officer-suggestions.html">Suggestions</a>
+    </nav>
+
+    <main class="main-content">
+        <div class="container page-container">
+            <a href="officer-projects.html" class="back-link">← Back to projects</a>
+
+            <div class="page-header">
+                <p class="eyebrow">Officer workspace / Projects</p>
+                <h1>Add project</h1>
+                <p class="page-subtitle">Record a new SSC initiative, share initial progress, and add documentation for
+                    the public dashboard.</p>
+            </div>
+
+            <form class="composer-grid" id="project-form">
+                <div style="display: grid; gap: 1.5rem;">
+                    <!-- Project details -->
+                    <section class="card details-card" aria-labelledby="details-heading">
+                        <h2 id="details-heading" class="section-heading">Project details</h2>
+                        <p class="required-note">Required fields are marked <span class="req">*</span></p>
+
+                        <div class="form-group">
+                            <label for="title" class="field-label">Title <span class="req">*</span></label>
+                            <input id="title" name="title" type="text" class="form-control"
+                                placeholder="Enter a project title" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="committee" class="field-label">Lead committee <span class="req">*</span></label>
+                            <select id="committee" name="committee" class="form-control form-select" required>
+                                <option value="Student Welfare">Student Welfare</option>
+                                <option value="Academic Affairs">Academic Affairs</option>
+                                <option value="Student Engagement">Student Engagement</option>
+                                <option value="External Affairs">External Affairs</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status" class="field-label">Status <span class="req">*</span></label>
+                            <select id="status" name="status" class="form-control form-select" required>
+                                <option value="proposal">Proposal</option>
+                                <option value="subject-to-approve">Subject to Approve</option>
+                                <option value="ongoing">Ongoing</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description" class="field-label">Description <span class="req">*</span></label>
+                            <textarea id="description" name="description" rows="6" class="form-control form-textarea"
+                                placeholder="Describe the project, its goals, and expected outcomes." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="start_date" class="field-label">Start date <span class="req">*</span></label>
+                            <input id="start_date" name="start_date" type="date" class="form-control" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="end_date" class="field-label">End date</label>
+                            <input id="end_date" name="end_date" type="date" class="form-control" />
+                        </div>
+                    </section>
+
+                    <!-- Implementation progress -->
+                    <section class="card details-card" aria-labelledby="progress-heading">
+                        <h2 id="progress-heading" class="section-heading">Implementation progress</h2>
+                        <p class="field-hint">Set the completion percentage shown on the public dashboard.</p>
+
+                        <div class="form-group">
+                            <label for="progress" class="field-label">Progress (%) <span class="req">*</span></label>
+                            <input id="progress" name="progress" type="number" min="0" max="100" value="0"
+                                class="form-control" required />
+                            <p class="field-hint">Enter a value from 0 to 100.</p>
+                        </div>
+
+                        <div class="progress-row">
+                            <span>Public progress bar</span>
+                            <strong id="progress-preview-label">0%</strong>
+                        </div>
+                        <div class="progress" role="progressbar" id="progress-preview" aria-valuenow="0"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" id="progress-preview-bar" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="progress_note" class="field-label">Progress note</label>
+                            <input id="progress_note" name="progress_note" type="text" class="form-control"
+                                placeholder="e.g. Initial proposal prepared for council review.">
+                        </div>
+                    </section>
+
+                    <!-- Initial progress updates -->
+                    <section class="card details-card" aria-labelledby="updates-heading">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                            <div>
+                                <h2 id="updates-heading" class="section-heading">Progress updates</h2>
+                                <p class="field-hint">Optional dated milestones saved when the project is created.</p>
+                            </div>
+                            <button type="button" class="btn" id="toggle-add-update">+ Add update</button>
+                        </div>
+
+                        <div id="add-update-panel" class="card" hidden
+                            style="margin-top: 1rem; padding: 1.25rem; background: var(--cream);">
+                            <h3 class="subhead">Add update</h3>
+
+                            <div class="form-group">
+                                <label for="update_date" class="field-label">Date <span class="req">*</span></label>
+                                <input id="update_date" type="date" class="form-control">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="update_title" class="field-label">Title <span class="req">*</span></label>
+                                <input id="update_title" type="text" class="form-control"
+                                    placeholder="e.g. Project proposal submitted">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="update_description" class="field-label">Description <span
+                                        class="req">*</span></label>
+                                <textarea id="update_description" rows="3" class="form-control form-textarea"
+                                    placeholder="Summarize this milestone."></textarea>
+                            </div>
+
+                            <div style="display: flex; gap: 0.75rem; align-items: center;">
+                                <button type="button" class="btn btn-primary" id="save-update-btn">Save update</button>
+                                <button type="button" class="btn" id="cancel-update-btn">Cancel</button>
+                            </div>
+                            <p class="field-hint" id="update-status-msg" role="status" hidden></p>
+                        </div>
+
+                        <div id="updates-list" style="display: grid; gap: 0.75rem; margin-top: 1rem;">
+                            <p class="field-hint">No updates queued yet.</p>
+                        </div>
+                    </section>
+
+                    <!-- Documentation photos -->
+                    <section class="card details-card" aria-labelledby="docs-heading">
+                        <h2 id="docs-heading" class="section-heading">Documentation photos</h2>
+                        <p class="field-hint">Add photo slots and captions that students will see on the public
+                            dashboard.</p>
+
+                        <div class="card"
+                            style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; padding: 1rem; background: var(--cream);">
+                            <div>
+                                <strong>Add a new photo</strong>
+                                <p class="field-hint">Add a label and caption for this documentation slot.</p>
+                            </div>
+                            <button type="button" class="btn" id="add-photo-slot-btn">+ Add photo slot</button>
+                        </div>
+
+                        <div id="docs-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <p class="field-hint">No documentation photos queued yet.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="sidebar-stack" aria-label="Publication settings">
+                    <div class="card publish-card">
+                        <h2 class="sidebar-heading">Project record</h2>
+                        <p class="publish-desc">
+                            Save the project to add it to the public dashboard.
+                        </p>
+                        <div class="button-stack">
+                            <button type="submit" class="btn btn-primary">Save project</button>
+                        </div>
+                        <div class="cancel-wrap">
+                            <a href="officer-projects.html" class="cancel-link">Cancel</a>
+                        </div>
+                        <p class="field-hint" id="project-status-msg" role="status" hidden></p>
+                    </div>
+
+                    <div class="author-box">
+                        <div class="author-title">Recorded by SSC Secretariat</div>
+                        <div class="author-note">Your officer account is recorded with this project.</div>
+                    </div>
+                </aside>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <p><strong>SSC Portal · Officer workspace</strong></p>
+        <p>© 2026 Student Supreme Council · Mindanao State University</p>
+    </footer>
+
+</body>
+
+</html>

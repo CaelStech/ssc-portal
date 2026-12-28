@@ -120,8 +120,19 @@ information and project documentation weekly.
 December 30, 2026
 
 ## 9. Recent Implementation Updates
-
 - The public Suggestions page uses the shared navigation script so the mobile menu opens and exposes the site links.
 - Suggestion form fields and submission are disabled by default. They become available only after a signed-in, non-anonymous student session is confirmed. Signed-out visitors see a login link in the form status message.
 - The public Announcements page supports case-insensitive search across titles, categories, and content; category and academic-year filters (August 1 through July 31); newest/oldest date sorting with pinned notices first; and six results per page with updated counts and pagination.
 - Officer workspace pages use a full-height layout so the slim footer stays at the bottom on short pages while longer pages remain scrollable.
+- The Officer Projects workspace loads project records from Supabase and supports title/committee search, committee and status filtering, status counts, and four-project pagination. Officers can edit project statuses and delete projects with confirmation prompts and success/error feedback.
+- The public Projects dashboard loads project records dynamically from Supabase. It displays project status counters, search and status filters, newest/oldest sorting, project cards, descriptions, dates, committee names, and progress percentages.
+- The Add Project officer page allows authorized officers to create projects with title, committee, status, description, dates, and progress fields. The system verifies the officer session and profile before allowing submission.
+- Supabase defines a projects table with status and progress constraints, public read access, and officer-only create, update, and delete permissions through Row-Level Security policies.
+- Project navigation links are available across the public and officer workspace pages, with responsive project and officer layout styles.
+- A cleanup script is available to remove test announcements, suggestions, and projects from Supabase before live use.
+- Fixed bug/layout issues: repaired the broken Google Fonts `<link>` in `about.html`, added end-date validation (`end_date >= start_date`) in `add-project.js` and `edit-project.js`, added an automatic `updated_at` trigger (`trg_projects_updated_at`) in `projects.sql`, and fixed the `.result-bar` → `.results-bar` selector mismatch in `css/style.css`.
+- Added `projects-details.sql` to extend the database with `projects.progress_note`, `public.project_updates`, and `public.project_docs` (with RLS policies for public read and officer management).
+- Added the Officer **Edit project** page (`navigation/edit-project.html` and `js/edit-project.js`) with project details, live progress bar preview, progress note, inline **Add update** / edit / remove for dated milestones, and documentation photo slots/captions.
+- Updated `navigation/add-project.html` and `js/add-project.js` to match **Edit project** with live progress preview, `progress_note`, queued initial progress updates, and queued documentation photo slots (with error checking on related inserts).
+- Updated `js/officer-projects.js` so clicking **Edit** opens `edit-project.html?id=<uuid>` and removed the unused `updateProjectStatus()` helper.
+- Updated `js/projects-dashboard.js` so project cards clamp long descriptions to 3 lines, and clicking **View details** dynamically populates the **Inside the initiative** section with the selected project's full details, progress note, `project_updates` timeline, and `project_docs` photos/brief link.

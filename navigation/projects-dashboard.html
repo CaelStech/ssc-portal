@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../js/script.js" defer></script>
-    <script type="module" src="../js/nav-auth.js"></script>
+    <script type="module" src="../js/nav-auth.js" defer></script>
+    <script type="module" src="../js/projects-dashboard.js" defer></script>
 </head>
 
 <body class="projects-page">
@@ -65,19 +67,19 @@
         <!-- 3. Status counters (4 boxes) -->
         <ul class="stat">
             <li>
-                <span class="stat-number">01</span>
+                <span class="stat-number" id="stat-proposal">0</span>
                 <span class="stat-label">Proposal</span>
             </li>
             <li>
-                <span class="stat-number">01</span>
+                <span class="stat-number" id="stat-subject-to-approve">0</span>
                 <span class="stat-label">Subject to Approve</span>
             </li>
             <li>
-                <span class="stat-number">01</span>
+                <span class="stat-number" id="stat-ongoing">0</span>
                 <span class="stat-label">Ongoing</span>
             </li>
             <li>
-                <span class="stat-number">01</span>
+                <span class="stat-number" id="stat-done">0</span>
                 <span class="stat-label">Done</span>
             </li>
         </ul>
@@ -107,99 +109,12 @@
 
         <!-- 5. Results bar -->
         <div class="results-bar">
-            <p class="results-count"><strong>4 projects</strong></p>
+            <p class="results-count"><strong id="results-count">0</strong></p>
             <button type="button" class="sort-btn">Most recently updated ↓</button>
         </div>
 
         <!-- 6. Project cards (2 columns) -->
-        <section class="card-grid card-grid--2" aria-label="Project list">
-
-            <article class="card" data-status="ongoing">
-                <div class="card-top">
-                    <span class="tag tag--ongoing">Ongoing</span>
-                    <span class="card-kind">SSC Initiative</span>
-                </div>
-                <h2 class="card-title">Campus Care Stations</h2>
-                <p>Make everyday essentials and basic first-aid supplies available at three student-accessible campus
-                    locations.</p>
-                <p class="card-dates">Oct 19–Nov 27, 2026</p>
-                <div class="progress-row">
-                    <span>Project completion</span>
-                    <strong>65%</strong>
-                </div>
-                <div class="progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width: 65%;"></div>
-                </div>
-                <footer class="card-foot">
-                    <span>Student Welfare</span>
-                    <a href="#project-ssc-2026-004">View details</a>
-                </footer>
-            </article>
-
-            <article class="card" id="project-study-commons" data-status="subject-to-approve">
-                <div class="card-top">
-                    <span class="tag">Subject to Approve</span>
-                    <span class="card-kind">SSC Initiative</span>
-                </div>
-                <h2 class="card-title">Study Commons Extension</h2>
-                <p>Open additional quiet study spaces and charging points during examination periods.</p>
-                <p class="card-dates">Proposed: Nov 16–Dec 11, 2026</p>
-                <div class="progress-row">
-                    <span>Project completion</span>
-                    <strong>20%</strong>
-                </div>
-                <div class="progress" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width: 20%;"></div>
-                </div>
-                <footer class="card-foot">
-                    <span>Academic Affairs</span>
-                    <a href="#project-study-commons">View details</a>
-                </footer>
-            </article>
-
-            <article class="card" id="project-peer-support" data-status="proposal">
-                <div class="card-top">
-                    <span class="tag">Proposal</span>
-                    <span class="card-kind">SSC Initiative</span>
-                </div>
-                <h2 class="card-title">Student Peer Support Network</h2>
-                <p>Train student volunteers to guide peers toward appropriate academic and wellbeing services.</p>
-                <p class="card-dates">Target: Jan–Mar 2027</p>
-                <div class="progress-row">
-                    <span>Project completion</span>
-                    <strong>0%</strong>
-                </div>
-                <div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width: 0%;"></div>
-                </div>
-                <footer class="card-foot">
-                    <span>Student Welfare</span>
-                    <a href="#project-peer-support">View details</a>
-                </footer>
-            </article>
-
-            <article class="card" id="project-welcome-week" data-status="done">
-                <div class="card-top">
-                    <span class="tag">Done</span>
-                    <span class="card-kind">SSC Initiative</span>
-                </div>
-                <h2 class="card-title">Welcome Week 2026</h2>
-                <p>Connect first-year students with campus services, student organizations, and their college community.
-                </p>
-                <p class="card-dates">Aug 17–21, 2026</p>
-                <div class="progress-row">
-                    <span>Project completion</span>
-                    <strong>100%</strong>
-                </div>
-                <div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width: 100%;"></div>
-                </div>
-                <footer class="card-foot">
-                    <span>Student Engagement</span>
-                    <a href="#project-welcome-week">View details</a>
-                </footer>
-            </article>
-
+        <section class="card-grid card-grid--2" aria-label="Project list" id="project-grid">
         </section>
 
         <!-- 7. Project record (detail view) -->
