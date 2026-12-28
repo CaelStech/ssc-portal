@@ -42,25 +42,106 @@
     </header>
     <main>
         <section class="page-intro">
-            <p class="eyebrow">A council that listens</p>
-            <h1>What can we do better?</h1>
-            <p class="page-intro-text">Share an idea, raise a campus concern, or suggest a student initiative. Your
-                perspective matters.</p>
+            <p class="eyebrow eyebrow--red">Your ideas. A better campus.</p>
+            <h1>Let’s make things better.</h1>
+            <p class="page-intro-text">Have an idea, a campus concern, or a recommendation for the council? Tell us what
+                matters to you. Constructive student feedback helps guide our work.</p>
         </section>
-        <section class="section card">
-            <h2>Share a suggestion</h2>
-            <form class="suggestion-form" action="#" method="post">
-                <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required
-                        disabled>
+
+        <section class="section" style="display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 2rem; align-items: start;">
+            <div style="display: grid; gap: 1.5rem;">
+                <!-- Student login required banner -->
+                <div class="card" id="login-required-banner" hidden
+                    style="background: #f6eaea; border-color: #e6cccc; padding: 1.5rem;">
+                    <p style="color: var(--red); font-weight: 600; margin-bottom: 0.35rem;">Student login required</p>
+                    <p style="color: var(--text); margin-bottom: 1rem;">You must be logged in as a student to submit a
+                        suggestion. Sign in with your school account so we can acknowledge and follow up on your
+                        feedback.</p>
+                    <a class="btn btn-red" href="login.html">Log in as a student →</a>
                 </div>
-                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required
-                        disabled>
+
+                <!-- Suggestion form card -->
+                <div class="card" style="padding: 1.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem;">
+                        <h2>Your suggestion</h2>
+                        <span class="field-hint">* Required</span>
+                    </div>
+                    <form class="suggestion-form" action="#" method="post">
+                        <div class="field">
+                            <label for="title">Title *</label>
+                            <input id="title" name="title" type="text" placeholder="A short summary of your idea"
+                                maxlength="120" required disabled>
+                        </div>
+                        <div class="field">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required disabled>
+                                <option value="">Choose a category</option>
+                                <option value="Student welfare">Student welfare</option>
+                                <option value="Academics">Academics</option>
+                                <option value="Campus facilities">Campus facilities</option>
+                                <option value="Activities">Activities</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <p class="field-hint">Student welfare · Academics · Campus facilities · Activities · Other</p>
+                        </div>
+                        <div class="field">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="6" maxlength="2000"
+                                placeholder="Describe your concern or idea. What change would you like to see?" required
+                                disabled></textarea>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="field-hint">Be specific and respectful.</span>
+                                <span class="field-hint" id="message-counter">0 / 2,000</span>
+                            </div>
+                        </div>
+                        <p class="field-hint" style="margin-bottom: 1rem;">By submitting, you agree that the SSC may use
+                            your feedback to improve student services. Your identity is visible only to authorized
+                            officers handling your concern.</p>
+                        <p class="login-alert" data-suggestion-status role="status" hidden></p>
+                        <button class="btn btn-red" type="submit" disabled>Submit suggestion</button>
+                        <p class="field-hint" id="form-availability-note" style="margin-top: 0.75rem;">The form becomes
+                            available after student login.</p>
+                    </form>
                 </div>
-                <div class="field"><label for="message">Your suggestion</label><textarea id="message" name="message"
-                        rows="6" required disabled></textarea></div>
-                <p class="login-alert" data-suggestion-status role="status" hidden></p>
-                <button class="btn btn-red" type="submit" disabled>Submit suggestion</button>
-            </form>
+            </div>
+
+            <!-- Right sidebar -->
+            <aside style="display: grid; gap: 1.5rem;">
+                <div>
+                    <h2 style="margin-bottom: 1rem;">We listen. We follow through.</h2>
+                    <ol style="list-style: none; display: grid; gap: 1rem;">
+                        <li style="display: grid; grid-template-columns: auto 1fr; gap: 0.75rem;">
+                            <span style="color: var(--red); font-weight: 600;">01</span>
+                            <div><strong>Your suggestion is received</strong>
+                                <p class="field-hint">You receive a confirmation after a successful submission.</p>
+                            </div>
+                        </li>
+                        <li style="display: grid; grid-template-columns: auto 1fr; gap: 0.75rem;">
+                            <span style="color: var(--red); font-weight: 600;">02</span>
+                            <div><strong>The right committee reviews it</strong>
+                                <p class="field-hint">The Secretariat routes your feedback within 3–5 school days.</p>
+                            </div>
+                        </li>
+                        <li style="display: grid; grid-template-columns: auto 1fr; gap: 0.75rem;">
+                            <span style="color: var(--red); font-weight: 600;">03</span>
+                            <div><strong>We keep you informed</strong>
+                                <p class="field-hint">An authorized officer may contact you through your school email
+                                    for clarification or an update.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="card" style="background: var(--bulletin); padding: 1.25rem;">
+                    <strong>A safe space for constructive feedback</strong>
+                    <p class="field-hint" style="margin-top: 0.5rem;">Avoid sharing sensitive personal information about
+                        yourself or others. Suggestions are not published publicly.</p>
+                    <p class="field-hint" style="margin-top: 0.5rem;">For urgent safety or wellbeing concerns, contact
+                        the College Clinic or Office of Student Affairs directly.</p>
+                </div>
+
+                <p class="field-hint">Need another way to reach us?<br>ssc@msu.edu.ph<br>Student Center, Room 102</p>
+            </aside>
         </section>
     </main>
     <footer class="site-footer">

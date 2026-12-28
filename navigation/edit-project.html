@@ -34,9 +34,10 @@
     </header>
 
     <nav class="officer-tabs" aria-label="Officer sections">
+        <a href="officer-announcements.html">Announcements</a>
+        <a href="add-announcements.html">Add announcement</a>
         <a href="officer-projects.html" aria-current="page">Projects</a>
         <a href="add-project.html">Add project</a>
-        <a href="officer-announcements.html">Announcements</a>
         <a href="officer-suggestions.html">Suggestions</a>
     </nav>
 
@@ -185,6 +186,7 @@
                                 <p class="field-hint">Choose a project photo, then add a caption.</p>
                             </div>
                             <button type="button" class="btn" id="add-photo-slot-btn">+ Upload photo</button>
+                            <input type="file" id="photo-file-input" accept="image/*" hidden>
                         </div>
 
                         <div id="docs-grid"

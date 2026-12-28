@@ -14,6 +14,7 @@
     <script type="module" src="js/js-interact.js" defer></script>
     <script src="js/script.js" defer></script>
     <script type="module" src="js/nav-auth.js"></script>
+    <script type="module" src="js/home.js"></script>
 
 </head>
 
@@ -89,7 +90,7 @@
         <section class="section calendar-section">
             <div class="calendar">
                 <h2>Mark your calendar</h2>
-                <ul class="event-list">
+                <ul class="event-list" id="home-calendar-list">
                     <li class="event">
                         <div class="event-date"><strong>12</strong><span>Nov</span></div>
                         <div>
@@ -130,7 +131,7 @@
                 <h2>Promises into progress</h2>
                 <a href="navigation/projects-dashboard.html">Project dashboard <span>-></span></a>
             </div>
-            <div class="card-grid card-grid--2">
+            <div class="card-grid card-grid--2" id="home-projects-grid">
                 <article class="card project-card">
                     <div class="card-label"><span class="tag tag--ongoing">Ongoing</span><span>SSC initiative</span>
                     </div>

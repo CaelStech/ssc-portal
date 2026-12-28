@@ -93,7 +93,7 @@ authorized for their assigned roles.
 1. Home
 2. Announcements
 3. About SSC
-4. Project Dashboard
+4. Project Dashboard  
 5. Suggestions Channel
 
 ## 5. Project Status Categories

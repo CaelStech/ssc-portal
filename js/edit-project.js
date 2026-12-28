@@ -30,6 +30,7 @@ const updateStatusMsg = document.getElementById('update-status-msg');
 const updatesList = document.getElementById('updates-list');
 
 const addPhotoSlotBtn = document.getElementById('add-photo-slot-btn');
+const photoFileInput = document.getElementById('photo-file-input');
 const docsGrid = document.getElementById('docs-grid');
 const docsStatusMsg = document.getElementById('docs-status-msg');
 const briefLabel = document.getElementById('brief-label');
@@ -328,24 +329,57 @@ async function init() {
   await loadDocs();
 }
 
-if (addPhotoSlotBtn) {
-  addPhotoSlotBtn.addEventListener('click', async () => {
+if (addPhotoSlotBtn && photoFileInput) {
+  addPhotoSlotBtn.addEventListener('click', () => {
     if (!currentOfficer || !projectId) return;
-    const label = prompt('Photo slot label (e.g. Station installation):');
-    if (!label || !label.trim()) return;
-    const caption = prompt('Caption shown to students (optional):') || '';
-    const { error } = await supabase.from('project_docs').insert({
-      project_id: projectId,
-      kind: 'photo',
-      label: label.trim(),
-      caption: caption.trim() || null,
-      created_by: currentOfficer.id
-    });
-    if (error) {
-      showMsg(docsStatusMsg, error.message, true);
-      return;
+    photoFileInput.value = '';
+    photoFileInput.click();
+  });
+
+  photoFileInput.addEventListener('change', async () => {
+    const file = photoFileInput.files?.[0];
+    if (!file || !currentOfficer || !projectId) return;
+
+    const ext = file.name.split('.').pop() || 'jpg';
+    const path = `${projectId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+    showMsg(docsStatusMsg, 'Uploading photo…');
+    addPhotoSlotBtn.disabled = true;
+
+    try {
+      const { error: uploadError } = await supabase.storage
+        .from('project-media')
+        .upload(path, file, { upsert: false });
+
+      if (uploadError) {
+        showMsg(docsStatusMsg, uploadError.message, true);
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('project-media')
+        .getPublicUrl(path);
+
+      const caption = prompt('Caption shown to students (optional):') || '';
+      const { error: dbError } = await supabase.from('project_docs').insert({
+        project_id: projectId,
+        kind: 'photo',
+        label: file.name,
+        caption: caption.trim() || null,
+        file_url: urlData.publicUrl,
+        created_by: currentOfficer.id
+      });
+
+      if (dbError) {
+        showMsg(docsStatusMsg, dbError.message, true);
+        return;
+      }
+
+      showMsg(docsStatusMsg, 'Photo uploaded.');
+      await loadDocs();
+    } finally {
+      addPhotoSlotBtn.disabled = false;
     }
-    await loadDocs();
   });
 }
 

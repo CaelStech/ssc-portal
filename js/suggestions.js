@@ -6,17 +6,18 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 const form = document.querySelector('.suggestion-form');
 const status = document.querySelector('[data-suggestion-status]');
+const loginBanner = document.getElementById('login-required-banner');
+const availabilityNote = document.getElementById('form-availability-note');
+const messageCounter = document.getElementById('message-counter');
 
 if (form && status) {
-  const nameInput = form.querySelector('#name');
-  const emailInput = form.querySelector('#email');
+  const titleInput = form.querySelector('#title');
+  const categoryInput = form.querySelector('#category');
   const messageInput = form.querySelector('#message');
   const submitButton = form.querySelector('button[type="submit"]');
 
-  // Same limits as the database rules.
-  nameInput.maxLength = 100;
-  emailInput.maxLength = 254;
-  messageInput.maxLength = 2000;
+  let studentName = '';
+  let studentEmail = '';
 
   const showStatus = (message, isError = false) => {
     status.hidden = false;
@@ -25,64 +26,66 @@ if (form && status) {
   };
 
   const setFormEnabled = (enabled) => {
-    [nameInput, emailInput, messageInput, submitButton].forEach((element) => {
-      element.disabled = !enabled;
+    [titleInput, categoryInput, messageInput, submitButton].forEach((el) => {
+      el.disabled = !enabled;
     });
+    if (loginBanner) loginBanner.hidden = enabled;
+    if (availabilityNote) availabilityNote.hidden = enabled;
   };
 
-  const showLoginRequired = () => {
-    status.hidden = false;
-    status.classList.remove('login-alert--error');
-    const link = document.createElement('a');
-    link.href = 'login.html';
-    link.textContent = 'Log in';
-    status.replaceChildren(
-      document.createTextNode('Please log in with your student account to send a suggestion. '),
-      link
-    );
-    setFormEnabled(false);
+  const updateCounter = () => {
+    if (!messageCounter) return;
+    messageCounter.textContent = `${messageInput.value.length.toLocaleString()} / 2,000`;
   };
+
+  messageInput.addEventListener('input', updateCounter);
+  updateCounter();
 
   const prepareForm = async () => {
     setFormEnabled(false);
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session || session.user.is_anonymous) {
-      showLoginRequired();
       return;
     }
 
-    emailInput.value = session.user.email || '';
+    studentEmail = session.user.email || '';
 
     const { data: profile } = await supabase
       .from('profiles')
       .select('full_name')
       .eq('id', session.user.id)
       .single();
-    nameInput.value = profile?.full_name || session.user.user_metadata?.full_name || '';
 
+    studentName = profile?.full_name || session.user.user_metadata?.full_name || 'Student';
     setFormEnabled(true);
   };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    status.hidden = true;
 
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
+    const title = titleInput.value.trim();
+    const category = categoryInput.value.trim();
     const message = messageInput.value.trim();
 
-    if (!name || !email || !message) {
-      showStatus('Please fill in every field.', true);
+    if (!title || !category || !message) {
+      showStatus('Please fill in every required field.', true);
       return;
     }
 
     submitButton.disabled = true;
     submitButton.textContent = 'Sending...';
 
-    // user_id is filled in by the database from the signed-in account.
     const { error } = await supabase
       .from('suggestions')
-      .insert({ name, email, message });
+      .insert({
+        name: studentName || 'Student',
+        email: studentEmail,
+        title,
+        category,
+        message
+      });
 
     submitButton.disabled = false;
     submitButton.textContent = 'Submit suggestion';
@@ -98,7 +101,10 @@ if (form && status) {
       return;
     }
 
+    titleInput.value = '';
+    categoryInput.value = '';
     messageInput.value = '';
+    updateCounter();
     showStatus('Thank you! Your suggestion was sent to the SSC.');
   });
 
