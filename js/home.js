@@ -33,7 +33,14 @@ async function loadCalendar() {
     .order('date', { ascending: false })
     .limit(3);
 
-  if (error || !data || data.length === 0) return;
+  if (error || !data || data.length === 0) {
+    calendarList.replaceChildren();
+    const empty = document.createElement('li');
+    empty.className = 'field-hint';
+    empty.textContent = 'No upcoming events yet.';
+    calendarList.appendChild(empty);
+    return;
+  }
 
   calendarList.replaceChildren();
   data.forEach((item) => {
@@ -78,7 +85,14 @@ async function loadHomeProjects() {
     .order('updated_at', { ascending: false })
     .limit(2);
 
-  if (error || !data || data.length === 0) return;
+  if (error || !data || data.length === 0) {
+    projectsGrid.replaceChildren();
+    const empty = document.createElement('p');
+    empty.className = 'field-hint';
+    empty.textContent = 'No projects listed yet.';
+    projectsGrid.appendChild(empty);
+    return;
+  }
 
   projectsGrid.replaceChildren();
   data.forEach((project) => {
