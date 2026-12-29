@@ -28,6 +28,9 @@ const docsGrid = document.querySelector('#docs-grid');
 const pendingUpdates = [];
 const pendingDocs = [];
 
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
 function showStatus(message, isError = false) {
   if (!status) return;
   status.hidden = false;
@@ -221,6 +224,14 @@ if (addPhotoSlotBtn && photoFileInput) {
   photoFileInput.addEventListener('change', () => {
     const file = photoFileInput.files?.[0];
     if (!file) return;
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      showStatus('Please choose a JPEG, PNG, WebP, or GIF image.', true);
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      showStatus('Image must be 5 MB or smaller.', true);
+      return;
+    }
     const caption = prompt('Caption shown to students (optional):') || '';
     pendingDocs.push({
       kind: 'photo',

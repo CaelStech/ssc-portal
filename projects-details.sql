@@ -26,9 +26,24 @@ to anon, authenticated
 using (true);
 
 drop policy if exists "Officers can manage project updates" on public.project_updates;
-create policy "Officers can manage project updates"
+drop policy if exists "Officers can insert project updates" on public.project_updates;
+create policy "Officers can insert project updates"
 on public.project_updates
-for all
+for insert
+to authenticated
+with check (
+  exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid()
+      and profiles.role = 'officer'
+  )
+  and created_by = auth.uid()
+);
+
+drop policy if exists "Officers can update project updates" on public.project_updates;
+create policy "Officers can update project updates"
+on public.project_updates
+for update
 to authenticated
 using (
   exists (
@@ -38,6 +53,19 @@ using (
   )
 )
 with check (
+  exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid()
+      and profiles.role = 'officer'
+  )
+);
+
+drop policy if exists "Officers can delete project updates" on public.project_updates;
+create policy "Officers can delete project updates"
+on public.project_updates
+for delete
+to authenticated
+using (
   exists (
     select 1 from public.profiles
     where profiles.id = auth.uid()
@@ -70,9 +98,24 @@ to anon, authenticated
 using (true);
 
 drop policy if exists "Officers can manage project docs" on public.project_docs;
-create policy "Officers can manage project docs"
+drop policy if exists "Officers can insert project docs" on public.project_docs;
+create policy "Officers can insert project docs"
 on public.project_docs
-for all
+for insert
+to authenticated
+with check (
+  exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid()
+      and profiles.role = 'officer'
+  )
+  and created_by = auth.uid()
+);
+
+drop policy if exists "Officers can update project docs" on public.project_docs;
+create policy "Officers can update project docs"
+on public.project_docs
+for update
 to authenticated
 using (
   exists (
@@ -82,6 +125,19 @@ using (
   )
 )
 with check (
+  exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid()
+      and profiles.role = 'officer'
+  )
+);
+
+drop policy if exists "Officers can delete project docs" on public.project_docs;
+create policy "Officers can delete project docs"
+on public.project_docs
+for delete
+to authenticated
+using (
   exists (
     select 1 from public.profiles
     where profiles.id = auth.uid()

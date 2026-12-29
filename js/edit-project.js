@@ -39,6 +39,17 @@ const briefStatus = document.getElementById('brief-status');
 let currentOfficer = null;
 let editingUpdateId = null;
 
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+function isSafeHttpsUrl(value) {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function showMsg(el, message, isError = false) {
   if (!el) return;
   el.hidden = false;
@@ -216,7 +227,7 @@ function renderDocs(docs) {
     const preview = document.createElement('div');
     preview.className = 'portrait portrait--photo';
     preview.style.marginBottom = '0.75rem';
-    if (doc.file_url) {
+    if (doc.file_url && isSafeHttpsUrl(doc.file_url)) {
       const img = document.createElement('img');
       img.src = doc.file_url;
       img.alt = doc.caption || doc.label || 'Project photo';
@@ -339,6 +350,15 @@ if (addPhotoSlotBtn && photoFileInput) {
   photoFileInput.addEventListener('change', async () => {
     const file = photoFileInput.files?.[0];
     if (!file || !currentOfficer || !projectId) return;
+
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      showMsg(docsStatusMsg, 'Please choose a JPEG, PNG, WebP, or GIF image.', true);
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      showMsg(docsStatusMsg, 'Image must be 5 MB or smaller.', true);
+      return;
+    }
 
     const ext = file.name.split('.').pop() || 'jpg';
     const path = `${projectId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;

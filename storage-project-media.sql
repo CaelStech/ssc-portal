@@ -1,9 +1,18 @@
 -- Public Storage bucket for project documentation photos & PDF briefs
 -- Run in Supabase SQL Editor.
 
-insert into storage.buckets (id, name, public)
-values ('project-media', 'project-media', true)
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'project-media',
+  'project-media',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf']
+)
+on conflict (id) do update
+set
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 -- Anyone can view uploaded project media
 drop policy if exists "Public can view project media" on storage.objects;

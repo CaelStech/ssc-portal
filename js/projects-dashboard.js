@@ -14,6 +14,14 @@ const sortButton = document.querySelector('.sort-btn');
 let allProjects = [];
 let newestFirst = true;
 
+function isSafeHttpsUrl(value) {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function formatProjectDate(value) {
   if (!value) return '';
   const date = new Date(`${value}T00:00:00`);
@@ -280,7 +288,7 @@ async function showProjectDetail(project, shouldScroll = false) {
           fig.className = 'doc-photo';
           const box = document.createElement('div');
           box.className = 'portrait portrait--photo';
-          if (doc.file_url) {
+          if (doc.file_url && isSafeHttpsUrl(doc.file_url)) {
             const img = document.createElement('img');
             img.src = doc.file_url;
             img.alt = doc.caption || doc.label || 'Project photo';
@@ -304,7 +312,7 @@ async function showProjectDetail(project, shouldScroll = false) {
         });
       }
 
-      if (brief && brief.file_url) {
+      if (brief && brief.file_url && isSafeHttpsUrl(brief.file_url)) {
         const a = document.createElement('a');
         a.className = 'doc-link';
         a.href = brief.file_url;
