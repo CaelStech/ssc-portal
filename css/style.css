@@ -1929,3 +1929,23 @@ a {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Prevent long unbroken text from stretching project cards */
+#project-grid,
+#home-projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#project-grid .card,
+#home-projects-grid .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  #project-grid,
+  #home-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

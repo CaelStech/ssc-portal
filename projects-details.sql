@@ -147,3 +147,16 @@ using (
 
 create index if not exists idx_project_docs_project_id
   on public.project_docs(project_id);
+
+
+
+
+
+-- 
+revoke all on table public.project_updates from anon;
+grant select on table public.project_updates to anon;
+revoke truncate, references, trigger on table public.project_updates from authenticated;
+
+revoke all on table public.project_docs from anon;
+grant select on table public.project_docs to anon;
+revoke truncate, references, trigger on table public.project_docs from authenticated;
