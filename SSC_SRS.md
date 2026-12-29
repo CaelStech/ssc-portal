@@ -142,3 +142,22 @@ December 30, 2026
 - Added real image file uploads (`<input type="file" accept="image/*">`) to `add-project.html`/`add-project.js` and `edit-project.html`/`edit-project.js`, backed by the `project-media` Supabase Storage bucket (`storage-project-media.sql`).
 - Added mobile responsive layout rules in `css/style.css` (`.suggestions-layout`, `.composer-grid`, and scrollable `.officer-tabs` at `<= 768px`) and populated `.gitignore`.
 - Applied security hardening: MIME type (`jpeg`, `png`, `webp`, `gif`) and 5 MB size validation on uploads (client + Storage bucket), `created_by = auth.uid()` insert checks on `project_updates` and `project_docs` in `projects-details.sql`, and `https://` URL validation (`isSafeHttpsUrl`) before rendering media/brief links.
+
+## 10. Added, Modified, and Removed Log (Dec 29, 2026)
+
+### Added
+- `council.sql` — `public.council_adviser` (seeded with default adviser) and `public.council_officers` tables with RLS (public read, officer manage with `created_by = auth.uid()` on insert).
+- `navigation/officer-roles.html` & `js/officer-roles.js` — Officer **Manage Officers & Roles** editor with officers-only lock screen, **Guided By Student Affairs** adviser editor (aligned single-line `Moderator name`, `Caption`, and `Save adviser`), **+ Add Role / Edit role** modals with formal photo upload (`project-media`), and **Remove** action.
+- `js/about.js` — Dynamically loads adviser and officer cards (including uploaded photos) from Supabase onto **About SSC**.
+- Smooth scrolling (`scroll-behavior: smooth`), `0.2s` link/button/card transitions, and `prefers-reduced-motion` support in `css/base.css`.
+- Equal-width grid and wrapping guards (`minmax(0, 1fr)`, `overflow-wrap: anywhere`) for `#project-grid` and `#home-projects-grid` in `css/style.css`.
+- Empty-state messages in `js/home.js` (`"No upcoming events yet."` and `"No projects listed yet."`).
+
+### Modified
+- `navigation/about.html` — Connected `js/about.js`.
+- All 6 other officer pages (`officer-announcements.html`, `add-announcements.html`, `officer-projects.html`, `add-project.html`, `edit-project.html`, `officer-suggestions.html`) — Added **Officer Roles/Editor** tab to `.officer-tabs`.
+- `index.html`, `navigation/about.html`, `navigation/announcements.html`, `navigation/login.html`, `navigation/officer-login.html`, `navigation/projects-dashboard.html`, `navigation/suggestions.html`, `navigation/view-announcement.html` — Replaced `@msu.edu.ph` contact emails with `sscmsu.portal@gmail.com`.
+
+### Removed
+- Browser `prompt()` dialogs in `js/officer-roles.js` (replaced with styled Add/Edit modals).
+- Unused `updateProjectStatus()` helper in `js/officer-projects.js`.

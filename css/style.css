@@ -1949,3 +1949,9 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .adviser-editor-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

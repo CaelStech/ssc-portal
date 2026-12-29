@@ -56,19 +56,233 @@ main {
   border: 0;
 }
 
-/* ---------- SMOOTH SCROLLING & SUBTLE MOTION ---------- */
+/* ---------- SMOOTH SCROLLING & SITE-WIDE MOTION ---------- */
 html {
   scroll-behavior: smooth;
 }
 
-a,
-button,
-.card {
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+/* Scroll progress bar (injected by js/script.js) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  background: transparent;
 }
 
-.card:hover {
+.scroll-progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--red) 0%, #c94a38 55%, #d9a441 100%);
+  box-shadow: 0 0 10px rgba(152, 44, 53, 0.45);
+  transition: width 0.08s linear;
+}
+
+/* Shared keyframes */
+@keyframes sscFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes sscBarSheen {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes sscPulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(152, 44, 53, 0.28); }
+  50% { box-shadow: 0 0 0 7px rgba(152, 44, 53, 0); }
+}
+
+/* Page header & hero entrance */
+.site-header {
+  animation: sscFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-main,
+.page-intro,
+.page-head,
+.page-header,
+.login-intro {
+  animation: sscFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.hero-bulletin,
+.login-card {
+  animation: sscFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Scroll-reveal utility applied by js/script.js */
+.ssc-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.ssc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Interactive elements */
+a,
+button,
+.card,
+.officer,
+.event,
+.suggest-box,
+.login-card,
+.brand-mark,
+.portrait {
+  transition:
+    color 0.24s ease,
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Elevated card & officer hover */
+.card:hover,
+.officer:hover,
+.event:hover,
+.suggest-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(58, 35, 28, 0.1), 0 2px 6px rgba(152, 44, 53, 0.06);
+  border-color: rgba(152, 44, 53, 0.28);
+}
+
+.officer:hover .portrait {
+  transform: scale(1.03);
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Animated nav underline */
+.main-nav a,
+.officer-tabs a {
+  position: relative;
+}
+
+.main-nav a::after,
+.officer-tabs a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after,
+.officer-tabs a:hover::after,
+.officer-tabs a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Shimmer sweep on primary buttons */
+.btn,
+.btn-red,
+.btn-light,
+.btn-primary,
+.login-submit {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before,
+.btn-red::before,
+.btn-light::before,
+.btn-primary::before,
+.login-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn:hover::before,
+.btn-red:hover::before,
+.btn-light:hover::before,
+.btn-primary:hover::before,
+.login-submit:hover::before {
+  left: 140%;
+}
+
+.btn:hover,
+.btn-red:hover,
+.btn-light:hover,
+.btn-primary:hover,
+.login-submit:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(152, 44, 53, 0.22);
+}
+
+.btn:active,
+.btn-red:active,
+.btn-light:active,
+.btn-primary:active,
+.login-submit:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Alive sheen on progress bars */
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: sscBarSheen 2.4s ease-in-out infinite;
+}
+
+/* Subtle pulse on pinned badges */
+.pinned,
+.officer-badge {
+  animation: sscPulseGlow 2.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,13 +290,28 @@ button,
     scroll-behavior: auto;
   }
 
-  a,
-  button,
-  .card {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .card:hover {
-    transform: none;
+  .ssc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card:hover,
+  .officer:hover,
+  .event:hover,
+  .suggest-box:hover,
+  .btn:hover,
+  .btn-red:hover,
+  .btn-light:hover,
+  .btn-primary:hover,
+  .login-submit:hover {
+    transform: none !important;
   }
 }
