@@ -1,8 +1,4 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const supabaseUrl = 'https://pcehirsindrnvjgerdjr.supabase.co';
-const supabaseKey = 'sb_publishable_8zZ8qS3uJaV_dvUKpKhbLw_8794ZY4z';
-const supabase = createClient(supabaseUrl, supabaseKey);
+import { supabase } from './supabase-client.js';
 
 const officerGrid = document.querySelector('.officer-grid');
 const adviserName = document.querySelector('.adviser h2');
