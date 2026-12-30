@@ -22,6 +22,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- BASE PAGE LAYOUT ---------- */
 body {
   font-family: var(--font-body);

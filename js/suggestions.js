@@ -38,10 +38,9 @@ if (form && status) {
   updateCounter();
 
   const prepareForm = async () => {
-    setFormEnabled(false);
-
     const { data: { session } } = await supabase.auth.getSession();
     if (!session || session.user.is_anonymous) {
+      setFormEnabled(false);
       return;
     }
 
