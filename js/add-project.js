@@ -257,6 +257,8 @@ if (form) {
     const description = document.querySelector('#description').value.trim();
     const start_date = document.querySelector('#start_date').value;
     const end_date = document.querySelector('#end_date').value || null;
+    const project_lead = document.querySelector('#project_lead').value.trim() || null;
+    const next_milestone = document.querySelector('#next_milestone').value.trim() || null;
     const progress = Math.min(100, Math.max(0, Number(progressInput.value || 0)));
     const progress_note = document.querySelector('#progress_note').value.trim() || null;
 
@@ -283,6 +285,8 @@ if (form) {
           description,
           start_date,
           end_date,
+          project_lead,
+          next_milestone,
           progress,
           progress_note,
           created_by: officer.id

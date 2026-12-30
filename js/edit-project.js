@@ -327,6 +327,8 @@ async function init() {
   document.getElementById('description').value = project.description || '';
   document.getElementById('start_date').value = project.start_date || '';
   document.getElementById('end_date').value = project.end_date || '';
+  document.getElementById('project_lead').value = project.project_lead || '';
+  document.getElementById('next_milestone').value = project.next_milestone || '';
   progressInput.value = project.progress ?? 0;
   document.getElementById('progress_note').value = project.progress_note || '';
   updateProgressPreview();
@@ -457,6 +459,8 @@ form.addEventListener('submit', async (event) => {
   const description = document.getElementById('description').value.trim();
   const start_date = document.getElementById('start_date').value;
   const end_date = document.getElementById('end_date').value || null;
+  const project_lead = document.getElementById('project_lead').value.trim() || null;
+  const next_milestone = document.getElementById('next_milestone').value.trim() || null;
   const progress = Math.min(100, Math.max(0, Number(progressInput.value) || 0));
   const progress_note = document.getElementById('progress_note').value.trim() || null;
 
@@ -474,7 +478,7 @@ form.addEventListener('submit', async (event) => {
   try {
     const { error } = await supabase
       .from('projects')
-      .update({ title, committee, status, description, start_date, end_date, progress, progress_note })
+      .update({ title, committee, status, description, start_date, end_date, project_lead, next_milestone, progress, progress_note })
       .eq('id', projectId);
 
     if (error) {

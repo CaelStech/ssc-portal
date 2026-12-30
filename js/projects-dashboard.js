@@ -204,11 +204,13 @@ async function showProjectDetail(project, shouldScroll = false) {
 
   const metaItems = section.querySelectorAll('.record-meta dd');
   if (metaItems[0]) metaItems[0].textContent = project.committee || '—';
+  if (metaItems[1]) metaItems[1].textContent = project.project_lead || '—';
   if (metaItems[2]) {
     metaItems[2].textContent = project.start_date && project.end_date
       ? `${formatProjectDate(project.start_date)}–${formatProjectDate(project.end_date)}`
       : formatProjectDate(project.start_date) || '—';
   }
+  if (metaItems[3]) metaItems[3].textContent = project.next_milestone || '—';
 
   const pct = Math.min(100, Math.max(0, Number(project.progress) || 0));
   const progressStrong = section.querySelector('.record-progress .progress-row strong');

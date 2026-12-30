@@ -1,9 +1,11 @@
 -- Additional schema for Edit Project & dynamic "Inside the initiative" details
 -- Safe to run multiple times in the Supabase SQL Editor.
 
--- 1. Optional progress note shown below the progress bar
+-- 1. Optional progress note, project lead, and next milestone
 alter table public.projects
-  add column if not exists progress_note text;
+  add column if not exists progress_note text,
+  add column if not exists project_lead text,
+  add column if not exists next_milestone text;
 
 -- 2. Dated progress updates (newest first)
 create table if not exists public.project_updates (
