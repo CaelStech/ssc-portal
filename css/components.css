@@ -24,7 +24,7 @@
 .tag {
   background: var(--paper);
   color: #5a4a3d;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   padding: 0.3rem 0.7rem;
   border-radius: 4px;
@@ -37,7 +37,7 @@
 
 .pinned {
   color: var(--red);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -67,7 +67,7 @@
   align-items: center;
   border-top: 1px solid #e5e0d8;
   padding-top: 1rem;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
 }
 
 .card-foot time {
@@ -167,19 +167,19 @@
 }
 
 .portrait-label {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .portrait-note {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   margin-top: 0.25rem;
 }
 
 .officer-role {
   color: var(--red);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   margin-top: 1rem;
 }
@@ -194,12 +194,12 @@
 
 .officer-course {
   color: #777;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
 }
 
 .fine-print {
   color: #777;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   margin-top: 2rem;
 }
 
@@ -254,7 +254,7 @@
   justify-content: space-between;
   margin-bottom: 24px;
   color: #716b65;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
 }
 
 .projects-page .stat {
@@ -293,7 +293,7 @@
   display: block;
   margin-top: 8px;
   color: #716b65;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .filters {
@@ -310,7 +310,7 @@
 .projects-page .field label {
   margin-bottom: 7px;
   color: #332d28;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -319,7 +319,7 @@
   height: 34px;
   padding: 7px 10px;
   border-radius: 0;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
 }
 
 .projects-page .results-bar {
@@ -328,7 +328,7 @@
   align-items: center;
   margin: 18px 0 14px;
   color: #716b65;
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .results-count {
@@ -338,7 +338,7 @@
 .projects-page .sort-btn {
   padding: 0;
   color: #716b65;
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page > main > .card-grid {
@@ -361,7 +361,7 @@
 .projects-page .progress-row,
 .projects-page .project-foot {
   color: #716b65;
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .card-kind {
@@ -376,7 +376,7 @@
 .projects-page .card p {
   margin-bottom: 10px;
   color: #716b65;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -397,7 +397,7 @@
 .projects-page .card-foot {
   margin-top: 12px;
   padding-top: 9px;
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .card-foot a {
@@ -430,7 +430,7 @@
 }
 
 .projects-page .record-top .eyebrow {
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .record-head {
@@ -454,7 +454,7 @@
 .projects-page .doc-photo figcaption,
 .projects-page .legend dd {
   color: #716b65;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 
@@ -473,7 +473,7 @@
 
 .projects-page .record-meta dt {
   color: #716b65;
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -489,7 +489,7 @@
 
 .projects-page .progress-row--lg {
   color: #332d28;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .projects-page .progress-note {
@@ -522,14 +522,14 @@
 
 .projects-page .update time {
   color: var(--red);
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .projects-page .update h4 {
   margin: 3px 0 3px;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
 }
 
 .projects-page .portrait--photo {
@@ -543,7 +543,7 @@
 
 .projects-page .doc-photo figcaption {
   margin-top: 5px;
-  font-size: 0.52rem;
+  font-size: 0.75rem;
 }
 
 .projects-page .doc-link {
@@ -552,7 +552,7 @@
   padding-top: 9px;
   border-top: 1px solid #e1dbd3;
   color: var(--red);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
@@ -569,13 +569,13 @@
 .projects-page .legend dt {
   margin-bottom: 5px;
   color: #332d28;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .projects-page .legend .fine-print {
   margin-top: 18px;
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
 }
 
 @media (max-width: 760px) {
@@ -668,7 +668,7 @@
 .login-breadcrumb {
   padding-top: 44px;
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .login-breadcrumb span {
@@ -709,7 +709,7 @@
 .login-intro-text {
   max-width: 550px;
   color: #716b65;
-  font-size: 0.77rem;
+  font-size: 0.9rem;
   line-height: 1.65;
 }
 
@@ -731,7 +731,7 @@
 .login-message p,
 .login-message li {
   color: #716b65;
-  font-size: 0.64rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -740,7 +740,7 @@
   display: inline-block;
   margin-top: 8px;
   color: var(--red);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -790,7 +790,7 @@
 .login-card-intro {
   margin-top: 7px;
   color: #716b65;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .login-form {
@@ -805,7 +805,7 @@
   display: block;
   margin-bottom: 6px;
   color: #302923;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -817,7 +817,7 @@
   border-radius: 0;
   color: var(--text);
   font: inherit;
-  font-size: 0.64rem;
+  font-size: 0.875rem;
   background: #fff;
 }
 
@@ -835,7 +835,7 @@
   display: block;
   margin-top: 7px;
   color: #827a72;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
 }
 
 .login-options {
@@ -844,7 +844,7 @@
   justify-content: space-between;
   margin: 2px 0 19px;
   color: #827a72;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
 }
 
 .login-options label {
@@ -878,7 +878,7 @@
   background: var(--red);
   color: #fff;
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -890,7 +890,7 @@
 .login-note {
   margin-top: 15px;
   color: #827a72;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   line-height: 1.55;
 }
 
@@ -903,7 +903,7 @@
 .login-switch > span {
   display: block;
   color: #827a72;
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
 }
 
 .login-switch a span {
@@ -914,7 +914,7 @@
 
 .login-switch a {
   margin-top: 4px;
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .login-help {
@@ -922,7 +922,7 @@
   padding-top: 18px;
   border-top: 1px solid #ded8d0;
   color: #827a72;
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
 }
 
 .login-alert {
@@ -933,12 +933,12 @@
   padding: 11px 12px;
   background: #f7e9e7;
   color: var(--red);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
 }
 
 .login-alert span {
   color: #716b65;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
 }
 
 .login-page + .site-footer {
@@ -1005,7 +1005,7 @@
   display: flex;
   gap: 0.5rem;
   color: var(--red);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1103,7 +1103,7 @@
   text-align: left;
   background: var(--bulletin);
   color: var(--brown);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 1.25rem 1.5rem;
@@ -1210,7 +1210,7 @@
   display: inline-block;
   min-width: 8.5rem;
   padding: 0.6rem 1rem;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 
@@ -1275,9 +1275,9 @@
 .suggestion-name { margin: 0; font-size: 1.05rem; color: #4a2f27; }
 .suggestion-email { margin: 2px 0 0; font-size: 0.9rem; color: #6b4f43; overflow-wrap: anywhere; }
 .suggestion-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-.suggestion-date { margin: 0; font-size: 0.85rem; color: #6b4f43; }
+.suggestion-date { margin: 0; font-size: 0.9375rem; color: #6b4f43; }
 
-.suggestion-chip { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.suggestion-chip { padding: 3px 10px; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; }
 .suggestion-chip--new { background: #a4161a; color: #fff; }
 .suggestion-chip--reviewed { background: #e8ded3; color: #5c3b2e; }
 

@@ -126,7 +126,7 @@ function createProjectCard(project) {
   committee.textContent = project.committee;
 
   const link = document.createElement('a');
-  link.href = '#project-ssc-2026-004';
+  link.href = '#project-detail';
   link.textContent = 'View details';
   link.addEventListener('click', (event) => {
     event.preventDefault();
@@ -171,7 +171,7 @@ function getFilteredProjects() {
 }
 
 async function showProjectDetail(project, shouldScroll = false) {
-  const section = document.getElementById('project-ssc-2026-004');
+  const section = document.getElementById('project-detail');
   if (!section || !project) return;
 
   const eyebrow = section.querySelector('.record-top .eyebrow');
