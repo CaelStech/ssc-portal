@@ -43,7 +43,7 @@ insert into public.council_adviser (id, name, caption)
 values (
   1,
   'Dr. Elena Villanueva',
-  'SSC Faculty Adviser · Office of Student Affairs' || E'\n' || 'Supporting student leadership and responsible governance.'
+  'SSC Faculty Adviser · MSU – Marawi Senior High School' || E'\n' || 'Supporting student leadership and responsible governance.'
 )
 on conflict (id) do nothing;
 

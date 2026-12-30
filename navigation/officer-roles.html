@@ -17,27 +17,32 @@
         .officer-roles-page [hidden] {
             display: none !important;
         }
+
         .officer-roles-page #add-role-btn {
             width: auto;
         }
+
         .officer-roles-page .page-header h1 {
             font-size: clamp(2rem, 3.5vw, 2.75rem);
             color: #3a231c;
             letter-spacing: -0.02em;
             margin-bottom: 0.35rem;
         }
+
         .officer-roles-page .card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: 14px;
             box-shadow: 0 2px 10px rgba(58, 35, 28, 0.04);
         }
+
         .adviser-head {
             display: flex;
             align-items: center;
             gap: 0.85rem;
             margin-bottom: 1.25rem;
         }
+
         .icon-badge {
             width: 44px;
             height: 44px;
@@ -49,6 +54,7 @@
             flex-shrink: 0;
             font-size: 1.15rem;
         }
+
         .officer-roles-page input[type="text"],
         .officer-roles-page textarea {
             width: 100%;
@@ -60,12 +66,14 @@
             padding: 0.7rem 0.9rem;
             transition: border-color 0.2s ease, background-color 0.2s ease;
         }
+
         .officer-roles-page input[type="text"]:focus,
         .officer-roles-page textarea:focus {
             outline: none;
             border-color: var(--red);
             background: var(--paper);
         }
+
         .officer-roles-page .btn-outline-red {
             background: var(--paper);
             color: var(--red);
@@ -76,15 +84,18 @@
             cursor: pointer;
             white-space: nowrap;
         }
+
         .officer-roles-page .btn-outline-red:hover {
             border-color: var(--red);
             background: #faf3f3;
         }
+
         .officer-roles-page .btn-red {
             border-radius: 10px;
             padding: 0.7rem 1.2rem;
             font-weight: 600;
         }
+
         .officer-roles-page .cancel-link {
             background: none;
             border: none;
@@ -96,10 +107,12 @@
             padding: 0.25rem 0.35rem;
             border-radius: 6px;
         }
+
         .officer-roles-page .cancel-link:hover {
             background: var(--cream);
             color: var(--red);
         }
+
         .role-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -109,7 +122,11 @@
             padding: 1rem;
             z-index: 1000;
         }
-        .role-modal-backdrop[hidden] { display: none; }
+
+        .role-modal-backdrop[hidden] {
+            display: none;
+        }
+
         .role-modal {
             background: var(--paper);
             border: 1px solid var(--line);
@@ -120,6 +137,7 @@
             padding: 1.75rem;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
         }
+
         .role-modal-head {
             display: flex;
             justify-content: space-between;
@@ -127,6 +145,7 @@
             gap: 1rem;
             margin-bottom: 1.25rem;
         }
+
         .role-modal-close {
             background: none;
             border: 1px solid var(--line);
@@ -138,6 +157,7 @@
             color: var(--text);
             line-height: 1;
         }
+
         .role-photo-box {
             display: flex;
             align-items: center;
@@ -149,6 +169,7 @@
             border-radius: 10px;
             padding: 0.9rem 1rem;
         }
+
         .role-photo-preview {
             width: 44px;
             height: 44px;
@@ -161,11 +182,13 @@
             flex-shrink: 0;
             font-weight: 600;
         }
+
         .role-photo-preview img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .role-modal-foot {
             display: flex;
             justify-content: flex-end;
@@ -185,7 +208,8 @@
     <header class="site-header">
         <a class="brand" href="../index.html">
             <img class="brand-mark" src="../assets/MSUSHS.png" alt="Mindanao State University logo">
-            <span><strong>SSC Portal</strong><small>Mindanao State Universities<br>Marawi Senior High School</small></span>
+            <span><strong>SSC Portal</strong><small>Mindanao State University<br>Marawi Senior High
+                    School</small></span>
         </a>
         <div class="officer-actions">
             <span class="officer-badge">Officer</span>
@@ -229,7 +253,8 @@
                     <div class="adviser-head">
                         <div class="icon-badge" aria-hidden="true">🎓</div>
                         <div>
-                            <h2 id="adviser-heading" class="section-heading" style="margin: 0;">Guided By Student Affairs</h2>
+                            <h2 id="adviser-heading" class="section-heading" style="margin: 0;">Guided By Student
+                                Affairs</h2>
                             <p class="field-hint" style="margin: 0;">This adviser appears on About SSC.</p>
                         </div>
                     </div>
@@ -238,24 +263,28 @@
                         class="adviser-editor-grid">
                         <div class="field" style="margin: 0;">
                             <label for="adviser-name">Moderator name</label>
-                            <input id="adviser-name" type="text" placeholder="Dr. Elena Villanueva" style="height: 46px;">
+                            <input id="adviser-name" type="text" placeholder="Dr. Elena Villanueva"
+                                style="height: 46px;">
                         </div>
                         <div class="field" style="margin: 0;">
                             <label for="adviser-caption">Caption</label>
                             <input id="adviser-caption" type="text" style="height: 46px;"
-                                placeholder="SSC Faculty Adviser · Office of Student Affairs">
+                                placeholder="SSC Faculty Adviser · MSU – Marawi Senior High School">
                         </div>
-                        <button type="button" class="btn-outline-red" id="save-adviser-btn" style="height: 46px;">Save adviser</button>
+                        <button type="button" class="btn-outline-red" id="save-adviser-btn" style="height: 46px;">Save
+                            adviser</button>
                     </div>
                     <p class="field-hint" id="adviser-status-msg" role="status" hidden style="margin-top: 0.75rem;"></p>
                 </section>
 
                 <!-- Officers roster -->
                 <section aria-labelledby="roster-heading">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
                         <div>
                             <h2 id="roster-heading">Meet your representatives</h2>
-                            <p class="field-hint" id="roles-count">0 roles listed on About SSC · Academic Year 2026–2027</p>
+                            <p class="field-hint" id="roles-count">0 roles listed on About SSC · Academic Year 2026–2027
+                            </p>
                         </div>
                         <button type="button" class="btn btn-red" id="add-role-btn">+ Add Role</button>
                     </div>
@@ -285,7 +314,8 @@
             <form id="role-modal-form">
                 <div class="field">
                     <label for="modal-role-title">Role title</label>
-                    <input id="modal-role-title" type="text" placeholder="e.g. President or Public Information Officer" required>
+                    <input id="modal-role-title" type="text" placeholder="e.g. President or Public Information Officer"
+                        required>
                     <p class="field-hint">Use an existing title or enter a custom role.</p>
                 </div>
                 <div class="field">
@@ -303,7 +333,8 @@
                             <div class="role-photo-preview" id="modal-photo-preview">SSC</div>
                             <div>
                                 <strong id="modal-photo-name">No photo selected</strong>
-                                <p class="field-hint" id="modal-photo-hint">A fallback avatar is used if no photo is added.</p>
+                                <p class="field-hint" id="modal-photo-hint">A fallback avatar is used if no photo is
+                                    added.</p>
                             </div>
                         </div>
                         <div style="display: flex; gap: 0.5rem; align-items: center;">
