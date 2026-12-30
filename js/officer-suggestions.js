@@ -92,13 +92,17 @@ function createSuggestionCard(suggestion) {
 
   const message = createTextElement('p', 'suggestion-message is-collapsed', suggestion.message);
 
+  const deleteButton = createButton('Delete', 'suggestion-link', 'delete', suggestion.id);
+  deleteButton.style.color = 'var(--red)';
+
   const foot = document.createElement('div');
   foot.className = 'suggestion-foot';
   foot.append(
     createButton('Read more', 'suggestion-link', 'toggle', suggestion.id),
     isNew
       ? createButton('Mark as reviewed', 'suggestion-primary', 'review', suggestion.id)
-      : createButton('Mark as new', 'suggestion-link', 'unreview', suggestion.id)
+      : createButton('Mark as new', 'suggestion-link', 'unreview', suggestion.id),
+    deleteButton
   );
 
   card.append(head, message, foot);
@@ -245,6 +249,47 @@ async function updateSuggestionStatus(id, nextStatus, button) {
   }
 }
 
+async function deleteSuggestion(id, button) {
+  const suggestion = suggestions.find((item) => String(item.id) === id);
+  if (!suggestion) {
+    showStatus('This suggestion is no longer available. Reload the page and try again.', true);
+    return;
+  }
+
+  if (!window.confirm('Delete this suggestion permanently?')) {
+    return;
+  }
+
+  button.disabled = true;
+  try {
+    const { data, error } = await supabase
+      .from('suggestions')
+      .delete()
+      .eq('id', suggestion.id)
+      .select('id')
+      .maybeSingle();
+
+    if (error || !data) {
+      button.disabled = false;
+      showStatus(
+        error
+          ? `Unable to delete suggestion: ${error.message}`
+          : 'No suggestion was deleted. Check that officers have DELETE permission on suggestions in Supabase.',
+        true
+      );
+      return;
+    }
+
+    suggestions = suggestions.filter((item) => item.id !== suggestion.id);
+    expandedIds.delete(id);
+    showStatus('Suggestion deleted.');
+    render();
+  } catch (error) {
+    button.disabled = false;
+    showStatus(`Unable to delete suggestion: ${error.message}`, true);
+  }
+}
+
 statusTabs.forEach((tab) => {
   tab.addEventListener('click', () => {
     currentStatus = tab.dataset.status;
@@ -304,6 +349,11 @@ list.addEventListener('click', async (event) => {
 
   if (action === 'review' || action === 'unreview') {
     await updateSuggestionStatus(id, action === 'review' ? 'reviewed' : 'new', button);
+    return;
+  }
+
+  if (action === 'delete') {
+    await deleteSuggestion(id, button);
   }
 });
 

@@ -161,3 +161,22 @@ December 30, 2026
 ### Removed
 - Browser `prompt()` dialogs in `js/officer-roles.js` (replaced with styled Add/Edit modals).
 - Unused `updateProjectStatus()` helper in `js/officer-projects.js`.
+
+## 11. Added, Modified, and Removed Log (Dec 30–31, 2026)
+
+### Added
+- `js/supabase-client.js` — Centralized shared Supabase client module exporting `supabase` to eliminate `Multiple GoTrueClient instances` warnings.
+- Global `[hidden] { display: none !important; }` reset rule in `css/base.css` so `.card` display styles do not override the HTML `hidden` attribute.
+
+### Modified
+- All 14 `js/*.js` modules and `navigation/view-announcement.html` — Replaced individual `createClient(...)` calls with imports from `js/supabase-client.js`.
+- `js/suggestions.js` & `navigation/suggestions.html` — Moved `setFormEnabled(false)` inside the unauthenticated check and added `hidden` to `#form-availability-note` by default so logged-in students do not see the login-required warning banner.
+- `navigation/about.html` — Changed `"executive officers"` to `"elected officers"`, scoped `"highest student governing body"` wording to **Mindanao State University – Marawi Senior High School**, updated adviser caption to `"SSC Faculty Adviser · MSU – Marawi Senior High School"`, and updated mandate bullet to `"Advised by the SSC Faculty Adviser"`.
+- `navigation/officer-roles.html` & `council.sql` — Updated adviser caption placeholder and default seed text to `"SSC Faculty Adviser · MSU – Marawi Senior High School"`.
+- All 16 HTML pages (`index.html` and `navigation/*.html`) — Fixed `"Mindanao State Universities"` typo to `"Mindanao State University"`.
+- `index.html`, `navigation/about.html`, `navigation/announcements.html`, `navigation/login.html`, `navigation/officer-login.html`, `navigation/projects-dashboard.html`, `navigation/suggestions.html`, `navigation/view-announcement.html` — Updated contact email from `sscmsu.portal@gmail.com` to `mshs.ssc@gmail.com`.
+
+### Removed
+- All **Office of Student Affairs (OSA)** mentions across `navigation/about.html`, `navigation/officer-roles.html`, `navigation/suggestions.html`, and `council.sql`.
+- **Senior High School Clinic** reference in `navigation/suggestions.html` (replaced with `"contact SHS officials or SSC student officers directly."`).
+- All **Student Center, Room 102** references across `index.html`, `navigation/about.html`, `navigation/announcements.html`, `navigation/login.html`, `navigation/officer-login.html`, `navigation/projects-dashboard.html`, `navigation/suggestions.html`, and `navigation/view-announcement.html`.
