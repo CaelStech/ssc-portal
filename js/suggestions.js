@@ -12,6 +12,9 @@ if (form && status) {
   const messageInput = form.querySelector('#message');
   const submitButton = form.querySelector('button[type="submit"]');
 
+  const MAX_TITLE_LENGTH = 120;
+  const MAX_MESSAGE_LENGTH = 2000;
+
   let studentName = '';
   let studentEmail = '';
 
@@ -31,7 +34,10 @@ if (form && status) {
 
   const updateCounter = () => {
     if (!messageCounter) return;
-    messageCounter.textContent = `${messageInput.value.length.toLocaleString()} / 2,000`;
+    if (messageInput.value.length > MAX_MESSAGE_LENGTH) {
+      messageInput.value = messageInput.value.slice(0, MAX_MESSAGE_LENGTH);
+    }
+    messageCounter.textContent = `${messageInput.value.length.toLocaleString()} / ${MAX_MESSAGE_LENGTH.toLocaleString()}`;
   };
 
   messageInput.addEventListener('input', updateCounter);
@@ -66,6 +72,16 @@ if (form && status) {
 
     if (!title || !category || !message) {
       showStatus('Please fill in every required field.', true);
+      return;
+    }
+
+    if (title.length > MAX_TITLE_LENGTH) {
+      showStatus(`Title must be ${MAX_TITLE_LENGTH} characters or fewer.`, true);
+      return;
+    }
+
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      showStatus(`Message must be ${MAX_MESSAGE_LENGTH.toLocaleString()} characters or fewer.`, true);
       return;
     }
 
