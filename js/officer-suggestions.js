@@ -56,7 +56,7 @@ function getVisibleSuggestions() {
 
   return suggestions.filter((suggestion) => {
     const matchesStatus = currentStatus === 'all' || suggestion.status === currentStatus;
-    const searchableText = `${suggestion.name || ''} ${suggestion.email || ''} ${suggestion.message || ''}`
+    const searchableText = `${suggestion.name || ''} ${suggestion.email || ''} ${suggestion.title || ''} ${suggestion.category || ''} ${suggestion.message || ''}`
       .toLocaleLowerCase();
 
     return matchesStatus && searchableText.includes(search);
@@ -92,6 +92,23 @@ function createSuggestionCard(suggestion) {
 
   const message = createTextElement('p', 'suggestion-message is-collapsed', suggestion.message);
 
+  const metaDetails = [];
+  if (suggestion.category) {
+    metaDetails.push(createTextElement('span', 'tag', suggestion.category));
+  }
+  if (suggestion.title) {
+    metaDetails.push(createTextElement('strong', 'suggestion-title', suggestion.title));
+  }
+  const topicRow = metaDetails.length > 0 ? document.createElement('div') : null;
+  if (topicRow) {
+    topicRow.style.display = 'flex';
+    topicRow.style.flexWrap = 'wrap';
+    topicRow.style.alignItems = 'center';
+    topicRow.style.gap = '0.5rem';
+    topicRow.style.marginBottom = '0.5rem';
+    topicRow.append(...metaDetails);
+  }
+
   const deleteButton = createButton('Delete', 'suggestion-link', 'delete', suggestion.id);
   deleteButton.style.color = 'var(--red)';
 
@@ -105,7 +122,11 @@ function createSuggestionCard(suggestion) {
     deleteButton
   );
 
-  card.append(head, message, foot);
+  if (topicRow) {
+    card.append(head, topicRow, message, foot);
+  } else {
+    card.append(head, message, foot);
+  }
   return card;
 }
 
@@ -197,7 +218,7 @@ async function loadSuggestions() {
   try {
     const { data, error } = await supabase
       .from('suggestions')
-      .select('id, name, email, message, status, created_at')
+      .select('id, name, email, title, category, message, status, created_at')
       .order('created_at', { ascending: false });
 
     if (error) {

@@ -25,6 +25,12 @@ const pendingUpdates = [];
 const pendingDocs = [];
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MIME_TO_EXT = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif'
+};
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 function showStatus(message, isError = false) {
@@ -311,18 +317,23 @@ if (form) {
 
       if (pendingDocs.length > 0) {
         const docsToInsert = [];
+        const uploadedPaths = [];
         for (const doc of pendingDocs) {
           let file_url = null;
           if (doc.file) {
-            const ext = doc.file.name.split('.').pop() || 'jpg';
+            const ext = MIME_TO_EXT[doc.file.type] || 'jpg';
             const path = `${created.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
             const { error: uploadError } = await supabase.storage
               .from('project-media')
-              .upload(path, doc.file, { upsert: false });
+              .upload(path, doc.file, { upsert: false, contentType: doc.file.type });
             if (uploadError) {
+              if (uploadedPaths.length > 0) {
+                await supabase.storage.from('project-media').remove(uploadedPaths);
+              }
               showStatus(`Project saved, but photo upload failed: ${uploadError.message}`, true);
               return;
             }
+            uploadedPaths.push(path);
             file_url = supabase.storage.from('project-media').getPublicUrl(path).data.publicUrl;
           }
           docsToInsert.push({
@@ -336,6 +347,9 @@ if (form) {
         }
         const { error: docsError } = await supabase.from('project_docs').insert(docsToInsert);
         if (docsError) {
+          if (uploadedPaths.length > 0) {
+            await supabase.storage.from('project-media').remove(uploadedPaths);
+          }
           showStatus(`Project saved, but documentation slots failed: ${docsError.message}`, true);
           return;
         }

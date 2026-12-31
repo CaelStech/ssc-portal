@@ -73,7 +73,7 @@ function createAnnouncementRow(announcement) {
   const status = announcement.status === 'draft' ? 'draft' : 'published';
   const dateValue = status === 'draft'
     ? formatDate(announcement.created_at || announcement.date)
-    : formatDate(announcement.formatted_date || announcement.date);
+    : (announcement.formatted_date || formatDate(announcement.date ? `${announcement.date}T00:00:00` : ''));
 
   detailsCell.append(
     createTextElement('span', 'row-title', announcement.title),

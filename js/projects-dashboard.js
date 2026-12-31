@@ -154,9 +154,9 @@ function getFilteredProjects() {
 
   return allProjects.filter((p) => {
     const matchesSearch = search === '' ||
-      p.title.toLowerCase().includes(search) ||
-      p.committee.toLowerCase().includes(search) ||
-      p.description.toLowerCase().includes(search);
+      (p.title || '').toLowerCase().includes(search) ||
+      (p.committee || '').toLowerCase().includes(search) ||
+      (p.description || '').toLowerCase().includes(search);
     const matchesStatus = status === 'all' || p.status === status;
     return matchesSearch && matchesStatus;
   }).sort((a, b) => {
@@ -337,7 +337,7 @@ async function showProjectDetail(project, shouldScroll = false) {
 async function loadProjects() {
   const { data, error } = await supabase
     .from('projects')
-    .select('*')
+    .select('id, title, description, status, committee, start_date, end_date, project_lead, next_milestone, progress, progress_note, created_at, updated_at')
     .order('updated_at', { ascending: false });
 
   if (error) {

@@ -44,13 +44,31 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
-  -- Announcement publication fields and officer-only write access.
+  -- Announcement base table, publication fields, and officer-only write access.
+create table if not exists public.announcements (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  category text not null,
+  content text not null,
+  date date not null default current_date,
+  formatted_date text,
+  is_pinned boolean not null default false,
+  status text not null default 'published'
+    check (status in ('draft', 'published')),
+  created_by uuid references auth.users(id),
+  created_at timestamptz not null default now()
+);
+
 alter table public.announcements
   add column if not exists status text not null default 'published'
   check (status in ('draft', 'published')),
   add column if not exists created_by uuid references auth.users(id);
 
 alter table public.announcements enable row level security;
+
+revoke all on table public.announcements from anon;
+grant select on table public.announcements to anon;
+revoke truncate, references, trigger on table public.announcements from authenticated;
 
 drop policy if exists "Anyone can read announcements" on public.announcements;
 drop policy if exists "Public can read published announcements" on public.announcements;

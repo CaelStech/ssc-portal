@@ -77,7 +77,7 @@ async function loadHomeProjects() {
   if (!projectsGrid) return;
   const { data, error } = await supabase
     .from('projects')
-    .select('*')
+    .select('id, title, description, status, committee, start_date, end_date, progress, updated_at')
     .order('updated_at', { ascending: false })
     .limit(2);
 

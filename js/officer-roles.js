@@ -1,6 +1,12 @@
 import { supabase } from './supabase-client.js';
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MIME_TO_EXT = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif'
+};
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const lockedPanel = document.getElementById('officers-only-panel');
@@ -231,12 +237,14 @@ function renderOfficers(officers) {
     removeBtn.textContent = 'Remove';
     removeBtn.addEventListener('click', async () => {
       if (!window.confirm(`Remove ${officer.full_name} (${officer.role})?`)) return;
-      const { error } = await supabase
+      const { data: deleted, error } = await supabase
         .from('council_officers')
         .delete()
-        .eq('id', officer.id);
-      if (error) {
-        showMsg(rolesStatusMsg, error.message, true);
+        .eq('id', officer.id)
+        .select('id')
+        .maybeSingle();
+      if (error || !deleted) {
+        showMsg(rolesStatusMsg, error ? error.message : 'Officer was not removed. Check your officer access.', true);
         return;
       }
       showMsg(rolesStatusMsg, 'Officer removed.');
@@ -263,11 +271,11 @@ async function loadOfficers() {
 }
 
 async function uploadOfficerPhoto(officerId, file) {
-  const ext = file.name.split('.').pop() || 'jpg';
+  const ext = MIME_TO_EXT[file.type] || 'jpg';
   const path = `officers/${officerId}-${Date.now()}.${ext}`;
   const { error: uploadError } = await supabase.storage
     .from('project-media')
-    .upload(path, file, { upsert: false });
+    .upload(path, file, { upsert: false, contentType: file.type });
   if (uploadError) throw uploadError;
   return supabase.storage.from('project-media').getPublicUrl(path).data.publicUrl;
 }
@@ -281,11 +289,13 @@ saveAdviserBtn.addEventListener('click', async () => {
   }
   saveAdviserBtn.disabled = true;
   try {
-    const { error } = await supabase
+    const { data: saved, error } = await supabase
       .from('council_adviser')
-      .upsert({ id: 1, name, caption, updated_by: currentOfficer.id, updated_at: new Date().toISOString() });
-    if (error) {
-      showMsg(adviserStatusMsg, error.message, true);
+      .upsert({ id: 1, name, caption, updated_by: currentOfficer.id, updated_at: new Date().toISOString() })
+      .select('id')
+      .maybeSingle();
+    if (error || !saved) {
+      showMsg(adviserStatusMsg, error ? error.message : 'Adviser was not saved. Check your officer access.', true);
       return;
     }
     showMsg(adviserStatusMsg, 'Adviser saved.');
@@ -384,7 +394,15 @@ modalForm.addEventListener('submit', async (e) => {
       if (error || !created) throw error || new Error('Could not create role.');
       if (pendingFile) {
         const photo_url = await uploadOfficerPhoto(created.id, pendingFile);
-        await supabase.from('council_officers').update({ photo_url }).eq('id', created.id);
+        const { error: photoError } = await supabase
+          .from('council_officers')
+          .update({ photo_url })
+          .eq('id', created.id)
+          .select('id')
+          .maybeSingle();
+        if (photoError) {
+          throw new Error(`Role added, but saving the photo link failed: ${photoError.message}`);
+        }
       }
       showMsg(rolesStatusMsg, 'Role added.');
     }

@@ -15,6 +15,7 @@ if (form && status) {
   const MAX_TITLE_LENGTH = 120;
   const MAX_MESSAGE_LENGTH = 2000;
 
+  let studentId = '';
   let studentName = '';
   let studentEmail = '';
 
@@ -50,6 +51,7 @@ if (form && status) {
       return;
     }
 
+    studentId = session.user.id;
     studentEmail = session.user.email || '';
 
     const { data: profile } = await supabase
@@ -91,11 +93,13 @@ if (form && status) {
     const { error } = await supabase
       .from('suggestions')
       .insert({
+        user_id: studentId,
         name: studentName || 'Student',
         email: studentEmail,
         title,
         category,
-        message
+        message,
+        status: 'new'
       });
 
     submitButton.disabled = false;

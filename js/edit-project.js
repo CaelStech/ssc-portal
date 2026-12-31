@@ -36,6 +36,12 @@ let currentOfficer = null;
 let editingUpdateId = null;
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MIME_TO_EXT = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif'
+};
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 function isSafeHttpsUrl(value) {
@@ -167,9 +173,14 @@ function renderUpdates(updates) {
     removeBtn.style.color = 'var(--red)';
     removeBtn.textContent = 'Remove';
     removeBtn.addEventListener('click', async () => {
-      const { error } = await supabase.from('project_updates').delete().eq('id', u.id);
-      if (error) {
-        showMsg(updateStatusMsg, error.message, true);
+      const { data: deleted, error } = await supabase
+        .from('project_updates')
+        .delete()
+        .eq('id', u.id)
+        .select('id')
+        .maybeSingle();
+      if (error || !deleted) {
+        showMsg(statusMsg, error ? error.message : 'Update was not deleted. Check your officer access.', true);
         return;
       }
       await loadUpdates();
@@ -358,7 +369,7 @@ if (addPhotoSlotBtn && photoFileInput) {
       return;
     }
 
-    const ext = file.name.split('.').pop() || 'jpg';
+    const ext = MIME_TO_EXT[file.type] || 'jpg';
     const path = `${projectId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
     showMsg(docsStatusMsg, 'Uploading photo…');
@@ -472,13 +483,15 @@ form.addEventListener('submit', async (event) => {
   const submitBtn = form.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
   try {
-    const { error } = await supabase
+    const { data: saved, error } = await supabase
       .from('projects')
       .update({ title, committee, status, description, start_date, end_date, project_lead, next_milestone, progress, progress_note })
-      .eq('id', projectId);
+      .eq('id', projectId)
+      .select('id')
+      .maybeSingle();
 
-    if (error) {
-      showMsg(statusMsg, error.message, true);
+    if (error || !saved) {
+      showMsg(statusMsg, error ? error.message : 'No changes were saved. Check your officer access.', true);
       return;
     }
 
